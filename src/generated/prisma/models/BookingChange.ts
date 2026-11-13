@@ -239,7 +239,6 @@ export type BookingChangeOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   booking?: Prisma.BookingOrderByWithRelationInput
   actor?: Prisma.UserOrderByWithRelationInput
-  _relevance?: Prisma.BookingChangeOrderByRelevanceInput
 }
 
 export type BookingChangeWhereUniqueInput = Prisma.AtLeast<{
@@ -389,12 +388,6 @@ export type BookingChangeListRelationFilter = {
 
 export type BookingChangeOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
-}
-
-export type BookingChangeOrderByRelevanceInput = {
-  fields: Prisma.BookingChangeOrderByRelevanceFieldEnum | Prisma.BookingChangeOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type BookingChangeCountOrderByAggregateInput = {
@@ -749,7 +742,35 @@ export type BookingChangeSelect<ExtArgs extends runtime.Types.Extensions.Interna
   actor?: boolean | Prisma.BookingChange$actorArgs<ExtArgs>
 }, ExtArgs["result"]["bookingChange"]>
 
+export type BookingChangeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  bookingId?: boolean
+  actorId?: boolean
+  action?: boolean
+  previousStartsAt?: boolean
+  previousEndsAt?: boolean
+  newStartsAt?: boolean
+  newEndsAt?: boolean
+  reason?: boolean
+  createdAt?: boolean
+  booking?: boolean | Prisma.BookingDefaultArgs<ExtArgs>
+  actor?: boolean | Prisma.BookingChange$actorArgs<ExtArgs>
+}, ExtArgs["result"]["bookingChange"]>
 
+export type BookingChangeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  bookingId?: boolean
+  actorId?: boolean
+  action?: boolean
+  previousStartsAt?: boolean
+  previousEndsAt?: boolean
+  newStartsAt?: boolean
+  newEndsAt?: boolean
+  reason?: boolean
+  createdAt?: boolean
+  booking?: boolean | Prisma.BookingDefaultArgs<ExtArgs>
+  actor?: boolean | Prisma.BookingChange$actorArgs<ExtArgs>
+}, ExtArgs["result"]["bookingChange"]>
 
 export type BookingChangeSelectScalar = {
   id?: boolean
@@ -766,6 +787,14 @@ export type BookingChangeSelectScalar = {
 
 export type BookingChangeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "bookingId" | "actorId" | "action" | "previousStartsAt" | "previousEndsAt" | "newStartsAt" | "newEndsAt" | "reason" | "createdAt", ExtArgs["result"]["bookingChange"]>
 export type BookingChangeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  booking?: boolean | Prisma.BookingDefaultArgs<ExtArgs>
+  actor?: boolean | Prisma.BookingChange$actorArgs<ExtArgs>
+}
+export type BookingChangeIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  booking?: boolean | Prisma.BookingDefaultArgs<ExtArgs>
+  actor?: boolean | Prisma.BookingChange$actorArgs<ExtArgs>
+}
+export type BookingChangeIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   booking?: boolean | Prisma.BookingDefaultArgs<ExtArgs>
   actor?: boolean | Prisma.BookingChange$actorArgs<ExtArgs>
 }
@@ -905,6 +934,30 @@ export interface BookingChangeDelegate<ExtArgs extends runtime.Types.Extensions.
   createMany<T extends BookingChangeCreateManyArgs>(args?: Prisma.SelectSubset<T, BookingChangeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many BookingChanges and returns the data saved in the database.
+   * @param {BookingChangeCreateManyAndReturnArgs} args - Arguments to create many BookingChanges.
+   * @example
+   * // Create many BookingChanges
+   * const bookingChange = await prisma.bookingChange.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many BookingChanges and only return the `id`
+   * const bookingChangeWithIdOnly = await prisma.bookingChange.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends BookingChangeCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, BookingChangeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingChangePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a BookingChange.
    * @param {BookingChangeDeleteArgs} args - Arguments to delete one BookingChange.
    * @example
@@ -967,6 +1020,36 @@ export interface BookingChangeDelegate<ExtArgs extends runtime.Types.Extensions.
    * 
    */
   updateMany<T extends BookingChangeUpdateManyArgs>(args: Prisma.SelectSubset<T, BookingChangeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more BookingChanges and returns the data updated in the database.
+   * @param {BookingChangeUpdateManyAndReturnArgs} args - Arguments to update many BookingChanges.
+   * @example
+   * // Update many BookingChanges
+   * const bookingChange = await prisma.bookingChange.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more BookingChanges and only return the `id`
+   * const bookingChangeWithIdOnly = await prisma.bookingChange.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends BookingChangeUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, BookingChangeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingChangePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one BookingChange.
@@ -1406,6 +1489,29 @@ export type BookingChangeCreateManyArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 /**
+ * BookingChange createManyAndReturn
+ */
+export type BookingChangeCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BookingChange
+   */
+  select?: Prisma.BookingChangeSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the BookingChange
+   */
+  omit?: Prisma.BookingChangeOmit<ExtArgs> | null
+  /**
+   * The data used to create many BookingChanges.
+   */
+  data: Prisma.BookingChangeCreateManyInput | Prisma.BookingChangeCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookingChangeIncludeCreateManyAndReturn<ExtArgs> | null
+}
+
+/**
  * BookingChange update
  */
 export type BookingChangeUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1447,6 +1553,36 @@ export type BookingChangeUpdateManyArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many BookingChanges to update.
    */
   limit?: number
+}
+
+/**
+ * BookingChange updateManyAndReturn
+ */
+export type BookingChangeUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BookingChange
+   */
+  select?: Prisma.BookingChangeSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the BookingChange
+   */
+  omit?: Prisma.BookingChangeOmit<ExtArgs> | null
+  /**
+   * The data used to update BookingChanges.
+   */
+  data: Prisma.XOR<Prisma.BookingChangeUpdateManyMutationInput, Prisma.BookingChangeUncheckedUpdateManyInput>
+  /**
+   * Filter which BookingChanges to update
+   */
+  where?: Prisma.BookingChangeWhereInput
+  /**
+   * Limit how many BookingChanges to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookingChangeIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

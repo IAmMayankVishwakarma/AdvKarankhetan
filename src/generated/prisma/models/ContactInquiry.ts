@@ -235,7 +235,6 @@ export type ContactInquiryOrderByWithRelationInput = {
   message?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  _relevance?: Prisma.ContactInquiryOrderByRelevanceInput
 }
 
 export type ContactInquiryWhereUniqueInput = Prisma.AtLeast<{
@@ -377,12 +376,6 @@ export type ContactInquiryUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type ContactInquiryOrderByRelevanceInput = {
-  fields: Prisma.ContactInquiryOrderByRelevanceFieldEnum | Prisma.ContactInquiryOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
-}
-
 export type ContactInquiryCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   firstName?: Prisma.SortOrder
@@ -441,7 +434,31 @@ export type ContactInquirySelect<ExtArgs extends runtime.Types.Extensions.Intern
   createdAt?: boolean
 }, ExtArgs["result"]["contactInquiry"]>
 
+export type ContactInquirySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  firstName?: boolean
+  lastName?: boolean
+  email?: boolean
+  matter?: boolean
+  value?: boolean
+  urgency?: boolean
+  message?: boolean
+  status?: boolean
+  createdAt?: boolean
+}, ExtArgs["result"]["contactInquiry"]>
 
+export type ContactInquirySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  firstName?: boolean
+  lastName?: boolean
+  email?: boolean
+  matter?: boolean
+  value?: boolean
+  urgency?: boolean
+  message?: boolean
+  status?: boolean
+  createdAt?: boolean
+}, ExtArgs["result"]["contactInquiry"]>
 
 export type ContactInquirySelectScalar = {
   id?: boolean
@@ -590,6 +607,30 @@ export interface ContactInquiryDelegate<ExtArgs extends runtime.Types.Extensions
   createMany<T extends ContactInquiryCreateManyArgs>(args?: Prisma.SelectSubset<T, ContactInquiryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many ContactInquiries and returns the data saved in the database.
+   * @param {ContactInquiryCreateManyAndReturnArgs} args - Arguments to create many ContactInquiries.
+   * @example
+   * // Create many ContactInquiries
+   * const contactInquiry = await prisma.contactInquiry.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many ContactInquiries and only return the `id`
+   * const contactInquiryWithIdOnly = await prisma.contactInquiry.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends ContactInquiryCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, ContactInquiryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContactInquiryPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a ContactInquiry.
    * @param {ContactInquiryDeleteArgs} args - Arguments to delete one ContactInquiry.
    * @example
@@ -652,6 +693,36 @@ export interface ContactInquiryDelegate<ExtArgs extends runtime.Types.Extensions
    * 
    */
   updateMany<T extends ContactInquiryUpdateManyArgs>(args: Prisma.SelectSubset<T, ContactInquiryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more ContactInquiries and returns the data updated in the database.
+   * @param {ContactInquiryUpdateManyAndReturnArgs} args - Arguments to update many ContactInquiries.
+   * @example
+   * // Update many ContactInquiries
+   * const contactInquiry = await prisma.contactInquiry.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more ContactInquiries and only return the `id`
+   * const contactInquiryWithIdOnly = await prisma.contactInquiry.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends ContactInquiryUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, ContactInquiryUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContactInquiryPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one ContactInquiry.
@@ -1065,6 +1136,25 @@ export type ContactInquiryCreateManyArgs<ExtArgs extends runtime.Types.Extension
 }
 
 /**
+ * ContactInquiry createManyAndReturn
+ */
+export type ContactInquiryCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ContactInquiry
+   */
+  select?: Prisma.ContactInquirySelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the ContactInquiry
+   */
+  omit?: Prisma.ContactInquiryOmit<ExtArgs> | null
+  /**
+   * The data used to create many ContactInquiries.
+   */
+  data: Prisma.ContactInquiryCreateManyInput | Prisma.ContactInquiryCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
  * ContactInquiry update
  */
 export type ContactInquiryUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1090,6 +1180,32 @@ export type ContactInquiryUpdateArgs<ExtArgs extends runtime.Types.Extensions.In
  * ContactInquiry updateMany
  */
 export type ContactInquiryUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * The data used to update ContactInquiries.
+   */
+  data: Prisma.XOR<Prisma.ContactInquiryUpdateManyMutationInput, Prisma.ContactInquiryUncheckedUpdateManyInput>
+  /**
+   * Filter which ContactInquiries to update
+   */
+  where?: Prisma.ContactInquiryWhereInput
+  /**
+   * Limit how many ContactInquiries to update.
+   */
+  limit?: number
+}
+
+/**
+ * ContactInquiry updateManyAndReturn
+ */
+export type ContactInquiryUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ContactInquiry
+   */
+  select?: Prisma.ContactInquirySelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the ContactInquiry
+   */
+  omit?: Prisma.ContactInquiryOmit<ExtArgs> | null
   /**
    * The data used to update ContactInquiries.
    */

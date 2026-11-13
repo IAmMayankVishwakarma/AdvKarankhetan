@@ -251,7 +251,6 @@ export type DailyAvailabilityOrderByWithRelationInput = {
   closesAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  _relevance?: Prisma.DailyAvailabilityOrderByRelevanceInput
 }
 
 export type DailyAvailabilityWhereUniqueInput = Prisma.AtLeast<{
@@ -375,12 +374,6 @@ export type DailyAvailabilityUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type DailyAvailabilityOrderByRelevanceInput = {
-  fields: Prisma.DailyAvailabilityOrderByRelevanceFieldEnum | Prisma.DailyAvailabilityOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
-}
-
 export type DailyAvailabilityCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   date?: Prisma.SortOrder
@@ -435,7 +428,27 @@ export type DailyAvailabilitySelect<ExtArgs extends runtime.Types.Extensions.Int
   updatedAt?: boolean
 }, ExtArgs["result"]["dailyAvailability"]>
 
+export type DailyAvailabilitySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  date?: boolean
+  maxMeetings?: boolean
+  isAvailable?: boolean
+  opensAt?: boolean
+  closesAt?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+}, ExtArgs["result"]["dailyAvailability"]>
 
+export type DailyAvailabilitySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  date?: boolean
+  maxMeetings?: boolean
+  isAvailable?: boolean
+  opensAt?: boolean
+  closesAt?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+}, ExtArgs["result"]["dailyAvailability"]>
 
 export type DailyAvailabilitySelectScalar = {
   id?: boolean
@@ -580,6 +593,30 @@ export interface DailyAvailabilityDelegate<ExtArgs extends runtime.Types.Extensi
   createMany<T extends DailyAvailabilityCreateManyArgs>(args?: Prisma.SelectSubset<T, DailyAvailabilityCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many DailyAvailabilities and returns the data saved in the database.
+   * @param {DailyAvailabilityCreateManyAndReturnArgs} args - Arguments to create many DailyAvailabilities.
+   * @example
+   * // Create many DailyAvailabilities
+   * const dailyAvailability = await prisma.dailyAvailability.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many DailyAvailabilities and only return the `id`
+   * const dailyAvailabilityWithIdOnly = await prisma.dailyAvailability.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends DailyAvailabilityCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, DailyAvailabilityCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailyAvailabilityPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a DailyAvailability.
    * @param {DailyAvailabilityDeleteArgs} args - Arguments to delete one DailyAvailability.
    * @example
@@ -642,6 +679,36 @@ export interface DailyAvailabilityDelegate<ExtArgs extends runtime.Types.Extensi
    * 
    */
   updateMany<T extends DailyAvailabilityUpdateManyArgs>(args: Prisma.SelectSubset<T, DailyAvailabilityUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more DailyAvailabilities and returns the data updated in the database.
+   * @param {DailyAvailabilityUpdateManyAndReturnArgs} args - Arguments to update many DailyAvailabilities.
+   * @example
+   * // Update many DailyAvailabilities
+   * const dailyAvailability = await prisma.dailyAvailability.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more DailyAvailabilities and only return the `id`
+   * const dailyAvailabilityWithIdOnly = await prisma.dailyAvailability.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends DailyAvailabilityUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, DailyAvailabilityUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailyAvailabilityPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one DailyAvailability.
@@ -1053,6 +1120,25 @@ export type DailyAvailabilityCreateManyArgs<ExtArgs extends runtime.Types.Extens
 }
 
 /**
+ * DailyAvailability createManyAndReturn
+ */
+export type DailyAvailabilityCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DailyAvailability
+   */
+  select?: Prisma.DailyAvailabilitySelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the DailyAvailability
+   */
+  omit?: Prisma.DailyAvailabilityOmit<ExtArgs> | null
+  /**
+   * The data used to create many DailyAvailabilities.
+   */
+  data: Prisma.DailyAvailabilityCreateManyInput | Prisma.DailyAvailabilityCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
  * DailyAvailability update
  */
 export type DailyAvailabilityUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1078,6 +1164,32 @@ export type DailyAvailabilityUpdateArgs<ExtArgs extends runtime.Types.Extensions
  * DailyAvailability updateMany
  */
 export type DailyAvailabilityUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * The data used to update DailyAvailabilities.
+   */
+  data: Prisma.XOR<Prisma.DailyAvailabilityUpdateManyMutationInput, Prisma.DailyAvailabilityUncheckedUpdateManyInput>
+  /**
+   * Filter which DailyAvailabilities to update
+   */
+  where?: Prisma.DailyAvailabilityWhereInput
+  /**
+   * Limit how many DailyAvailabilities to update.
+   */
+  limit?: number
+}
+
+/**
+ * DailyAvailability updateManyAndReturn
+ */
+export type DailyAvailabilityUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DailyAvailability
+   */
+  select?: Prisma.DailyAvailabilitySelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the DailyAvailability
+   */
+  omit?: Prisma.DailyAvailabilityOmit<ExtArgs> | null
   /**
    * The data used to update DailyAvailabilities.
    */

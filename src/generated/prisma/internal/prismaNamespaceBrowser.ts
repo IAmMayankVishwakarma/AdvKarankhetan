@@ -275,151 +275,18 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
 export const NullsOrder = {
   first: 'first',
   last: 'last'
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
-
-
-export const UserOrderByRelevanceFieldEnum = {
-  id: 'id',
-  name: 'name',
-  email: 'email',
-  passwordHash: 'passwordHash',
-  role: 'role',
-  status: 'status'
-} as const
-
-export type UserOrderByRelevanceFieldEnum = (typeof UserOrderByRelevanceFieldEnum)[keyof typeof UserOrderByRelevanceFieldEnum]
-
-
-export const SessionOrderByRelevanceFieldEnum = {
-  id: 'id',
-  tokenHash: 'tokenHash',
-  userId: 'userId'
-} as const
-
-export type SessionOrderByRelevanceFieldEnum = (typeof SessionOrderByRelevanceFieldEnum)[keyof typeof SessionOrderByRelevanceFieldEnum]
-
-
-export const PasswordResetTokenOrderByRelevanceFieldEnum = {
-  id: 'id',
-  tokenHash: 'tokenHash',
-  userId: 'userId'
-} as const
-
-export type PasswordResetTokenOrderByRelevanceFieldEnum = (typeof PasswordResetTokenOrderByRelevanceFieldEnum)[keyof typeof PasswordResetTokenOrderByRelevanceFieldEnum]
-
-
-export const ContactInquiryOrderByRelevanceFieldEnum = {
-  id: 'id',
-  firstName: 'firstName',
-  lastName: 'lastName',
-  email: 'email',
-  matter: 'matter',
-  value: 'value',
-  urgency: 'urgency',
-  message: 'message',
-  status: 'status'
-} as const
-
-export type ContactInquiryOrderByRelevanceFieldEnum = (typeof ContactInquiryOrderByRelevanceFieldEnum)[keyof typeof ContactInquiryOrderByRelevanceFieldEnum]
-
-
-export const ServiceOrderByRelevanceFieldEnum = {
-  id: 'id',
-  name: 'name',
-  description: 'description',
-  currency: 'currency'
-} as const
-
-export type ServiceOrderByRelevanceFieldEnum = (typeof ServiceOrderByRelevanceFieldEnum)[keyof typeof ServiceOrderByRelevanceFieldEnum]
-
-
-export const BookingOrderByRelevanceFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  serviceId: 'serviceId',
-  timeZone: 'timeZone',
-  status: 'status',
-  paymentStatus: 'paymentStatus',
-  idempotencyKey: 'idempotencyKey',
-  googleCalendarEventId: 'googleCalendarEventId'
-} as const
-
-export type BookingOrderByRelevanceFieldEnum = (typeof BookingOrderByRelevanceFieldEnum)[keyof typeof BookingOrderByRelevanceFieldEnum]
-
-
-export const PaymentOrderByRelevanceFieldEnum = {
-  id: 'id',
-  bookingId: 'bookingId',
-  provider: 'provider',
-  providerOrderId: 'providerOrderId',
-  providerPaymentId: 'providerPaymentId',
-  currency: 'currency',
-  status: 'status'
-} as const
-
-export type PaymentOrderByRelevanceFieldEnum = (typeof PaymentOrderByRelevanceFieldEnum)[keyof typeof PaymentOrderByRelevanceFieldEnum]
-
-
-export const DailyAvailabilityOrderByRelevanceFieldEnum = {
-  id: 'id',
-  opensAt: 'opensAt',
-  closesAt: 'closesAt'
-} as const
-
-export type DailyAvailabilityOrderByRelevanceFieldEnum = (typeof DailyAvailabilityOrderByRelevanceFieldEnum)[keyof typeof DailyAvailabilityOrderByRelevanceFieldEnum]
-
-
-export const HolidayOrderByRelevanceFieldEnum = {
-  id: 'id',
-  description: 'description'
-} as const
-
-export type HolidayOrderByRelevanceFieldEnum = (typeof HolidayOrderByRelevanceFieldEnum)[keyof typeof HolidayOrderByRelevanceFieldEnum]
-
-
-export const BusinessSettingOrderByRelevanceFieldEnum = {
-  id: 'id',
-  timeZone: 'timeZone',
-  defaultOpenTime: 'defaultOpenTime',
-  defaultCloseTime: 'defaultCloseTime'
-} as const
-
-export type BusinessSettingOrderByRelevanceFieldEnum = (typeof BusinessSettingOrderByRelevanceFieldEnum)[keyof typeof BusinessSettingOrderByRelevanceFieldEnum]
-
-
-export const BookingChangeOrderByRelevanceFieldEnum = {
-  id: 'id',
-  bookingId: 'bookingId',
-  actorId: 'actorId',
-  action: 'action',
-  reason: 'reason'
-} as const
-
-export type BookingChangeOrderByRelevanceFieldEnum = (typeof BookingChangeOrderByRelevanceFieldEnum)[keyof typeof BookingChangeOrderByRelevanceFieldEnum]
-
-
-export const PaymentWebhookEventOrderByRelevanceFieldEnum = {
-  id: 'id',
-  eventId: 'eventId',
-  eventType: 'eventType',
-  paymentId: 'paymentId'
-} as const
-
-export type PaymentWebhookEventOrderByRelevanceFieldEnum = (typeof PaymentWebhookEventOrderByRelevanceFieldEnum)[keyof typeof PaymentWebhookEventOrderByRelevanceFieldEnum]
-
-
-export const AuditLogOrderByRelevanceFieldEnum = {
-  id: 'id',
-  actorId: 'actorId',
-  action: 'action',
-  targetType: 'targetType',
-  targetId: 'targetId'
-} as const
-
-export type AuditLogOrderByRelevanceFieldEnum = (typeof AuditLogOrderByRelevanceFieldEnum)[keyof typeof AuditLogOrderByRelevanceFieldEnum]
 

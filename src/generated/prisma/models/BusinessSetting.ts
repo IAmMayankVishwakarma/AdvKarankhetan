@@ -255,7 +255,6 @@ export type BusinessSettingOrderByWithRelationInput = {
   cancellationHours?: Prisma.SortOrder
   allowReschedule?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  _relevance?: Prisma.BusinessSettingOrderByRelevanceInput
 }
 
 export type BusinessSettingWhereUniqueInput = Prisma.AtLeast<{
@@ -379,12 +378,6 @@ export type BusinessSettingUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type BusinessSettingOrderByRelevanceInput = {
-  fields: Prisma.BusinessSettingOrderByRelevanceFieldEnum | Prisma.BusinessSettingOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
-}
-
 export type BusinessSettingCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   timeZone?: Prisma.SortOrder
@@ -441,7 +434,27 @@ export type BusinessSettingSelect<ExtArgs extends runtime.Types.Extensions.Inter
   updatedAt?: boolean
 }, ExtArgs["result"]["businessSetting"]>
 
+export type BusinessSettingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  timeZone?: boolean
+  defaultMaxMeetings?: boolean
+  defaultOpenTime?: boolean
+  defaultCloseTime?: boolean
+  cancellationHours?: boolean
+  allowReschedule?: boolean
+  updatedAt?: boolean
+}, ExtArgs["result"]["businessSetting"]>
 
+export type BusinessSettingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  timeZone?: boolean
+  defaultMaxMeetings?: boolean
+  defaultOpenTime?: boolean
+  defaultCloseTime?: boolean
+  cancellationHours?: boolean
+  allowReschedule?: boolean
+  updatedAt?: boolean
+}, ExtArgs["result"]["businessSetting"]>
 
 export type BusinessSettingSelectScalar = {
   id?: boolean
@@ -586,6 +599,30 @@ export interface BusinessSettingDelegate<ExtArgs extends runtime.Types.Extension
   createMany<T extends BusinessSettingCreateManyArgs>(args?: Prisma.SelectSubset<T, BusinessSettingCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many BusinessSettings and returns the data saved in the database.
+   * @param {BusinessSettingCreateManyAndReturnArgs} args - Arguments to create many BusinessSettings.
+   * @example
+   * // Create many BusinessSettings
+   * const businessSetting = await prisma.businessSetting.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many BusinessSettings and only return the `id`
+   * const businessSettingWithIdOnly = await prisma.businessSetting.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends BusinessSettingCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, BusinessSettingCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BusinessSettingPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a BusinessSetting.
    * @param {BusinessSettingDeleteArgs} args - Arguments to delete one BusinessSetting.
    * @example
@@ -648,6 +685,36 @@ export interface BusinessSettingDelegate<ExtArgs extends runtime.Types.Extension
    * 
    */
   updateMany<T extends BusinessSettingUpdateManyArgs>(args: Prisma.SelectSubset<T, BusinessSettingUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more BusinessSettings and returns the data updated in the database.
+   * @param {BusinessSettingUpdateManyAndReturnArgs} args - Arguments to update many BusinessSettings.
+   * @example
+   * // Update many BusinessSettings
+   * const businessSetting = await prisma.businessSetting.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more BusinessSettings and only return the `id`
+   * const businessSettingWithIdOnly = await prisma.businessSetting.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends BusinessSettingUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, BusinessSettingUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BusinessSettingPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one BusinessSetting.
@@ -1059,6 +1126,25 @@ export type BusinessSettingCreateManyArgs<ExtArgs extends runtime.Types.Extensio
 }
 
 /**
+ * BusinessSetting createManyAndReturn
+ */
+export type BusinessSettingCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BusinessSetting
+   */
+  select?: Prisma.BusinessSettingSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the BusinessSetting
+   */
+  omit?: Prisma.BusinessSettingOmit<ExtArgs> | null
+  /**
+   * The data used to create many BusinessSettings.
+   */
+  data: Prisma.BusinessSettingCreateManyInput | Prisma.BusinessSettingCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
  * BusinessSetting update
  */
 export type BusinessSettingUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1084,6 +1170,32 @@ export type BusinessSettingUpdateArgs<ExtArgs extends runtime.Types.Extensions.I
  * BusinessSetting updateMany
  */
 export type BusinessSettingUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * The data used to update BusinessSettings.
+   */
+  data: Prisma.XOR<Prisma.BusinessSettingUpdateManyMutationInput, Prisma.BusinessSettingUncheckedUpdateManyInput>
+  /**
+   * Filter which BusinessSettings to update
+   */
+  where?: Prisma.BusinessSettingWhereInput
+  /**
+   * Limit how many BusinessSettings to update.
+   */
+  limit?: number
+}
+
+/**
+ * BusinessSetting updateManyAndReturn
+ */
+export type BusinessSettingUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BusinessSetting
+   */
+  select?: Prisma.BusinessSettingSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the BusinessSetting
+   */
+  omit?: Prisma.BusinessSettingOmit<ExtArgs> | null
   /**
    * The data used to update BusinessSettings.
    */

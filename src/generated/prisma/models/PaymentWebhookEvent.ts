@@ -190,7 +190,6 @@ export type PaymentWebhookEventOrderByWithRelationInput = {
   eventType?: Prisma.SortOrder
   paymentId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  _relevance?: Prisma.PaymentWebhookEventOrderByRelevanceInput
 }
 
 export type PaymentWebhookEventWhereUniqueInput = Prisma.AtLeast<{
@@ -282,12 +281,6 @@ export type PaymentWebhookEventUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type PaymentWebhookEventOrderByRelevanceInput = {
-  fields: Prisma.PaymentWebhookEventOrderByRelevanceFieldEnum | Prisma.PaymentWebhookEventOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
-}
-
 export type PaymentWebhookEventCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   eventId?: Prisma.SortOrder
@@ -322,7 +315,21 @@ export type PaymentWebhookEventSelect<ExtArgs extends runtime.Types.Extensions.I
   createdAt?: boolean
 }, ExtArgs["result"]["paymentWebhookEvent"]>
 
+export type PaymentWebhookEventSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  eventId?: boolean
+  eventType?: boolean
+  paymentId?: boolean
+  createdAt?: boolean
+}, ExtArgs["result"]["paymentWebhookEvent"]>
 
+export type PaymentWebhookEventSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  eventId?: boolean
+  eventType?: boolean
+  paymentId?: boolean
+  createdAt?: boolean
+}, ExtArgs["result"]["paymentWebhookEvent"]>
 
 export type PaymentWebhookEventSelectScalar = {
   id?: boolean
@@ -461,6 +468,30 @@ export interface PaymentWebhookEventDelegate<ExtArgs extends runtime.Types.Exten
   createMany<T extends PaymentWebhookEventCreateManyArgs>(args?: Prisma.SelectSubset<T, PaymentWebhookEventCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many PaymentWebhookEvents and returns the data saved in the database.
+   * @param {PaymentWebhookEventCreateManyAndReturnArgs} args - Arguments to create many PaymentWebhookEvents.
+   * @example
+   * // Create many PaymentWebhookEvents
+   * const paymentWebhookEvent = await prisma.paymentWebhookEvent.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many PaymentWebhookEvents and only return the `id`
+   * const paymentWebhookEventWithIdOnly = await prisma.paymentWebhookEvent.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends PaymentWebhookEventCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, PaymentWebhookEventCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentWebhookEventPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a PaymentWebhookEvent.
    * @param {PaymentWebhookEventDeleteArgs} args - Arguments to delete one PaymentWebhookEvent.
    * @example
@@ -523,6 +554,36 @@ export interface PaymentWebhookEventDelegate<ExtArgs extends runtime.Types.Exten
    * 
    */
   updateMany<T extends PaymentWebhookEventUpdateManyArgs>(args: Prisma.SelectSubset<T, PaymentWebhookEventUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more PaymentWebhookEvents and returns the data updated in the database.
+   * @param {PaymentWebhookEventUpdateManyAndReturnArgs} args - Arguments to update many PaymentWebhookEvents.
+   * @example
+   * // Update many PaymentWebhookEvents
+   * const paymentWebhookEvent = await prisma.paymentWebhookEvent.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more PaymentWebhookEvents and only return the `id`
+   * const paymentWebhookEventWithIdOnly = await prisma.paymentWebhookEvent.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends PaymentWebhookEventUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, PaymentWebhookEventUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentWebhookEventPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one PaymentWebhookEvent.
@@ -931,6 +992,25 @@ export type PaymentWebhookEventCreateManyArgs<ExtArgs extends runtime.Types.Exte
 }
 
 /**
+ * PaymentWebhookEvent createManyAndReturn
+ */
+export type PaymentWebhookEventCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PaymentWebhookEvent
+   */
+  select?: Prisma.PaymentWebhookEventSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the PaymentWebhookEvent
+   */
+  omit?: Prisma.PaymentWebhookEventOmit<ExtArgs> | null
+  /**
+   * The data used to create many PaymentWebhookEvents.
+   */
+  data: Prisma.PaymentWebhookEventCreateManyInput | Prisma.PaymentWebhookEventCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
  * PaymentWebhookEvent update
  */
 export type PaymentWebhookEventUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -956,6 +1036,32 @@ export type PaymentWebhookEventUpdateArgs<ExtArgs extends runtime.Types.Extensio
  * PaymentWebhookEvent updateMany
  */
 export type PaymentWebhookEventUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * The data used to update PaymentWebhookEvents.
+   */
+  data: Prisma.XOR<Prisma.PaymentWebhookEventUpdateManyMutationInput, Prisma.PaymentWebhookEventUncheckedUpdateManyInput>
+  /**
+   * Filter which PaymentWebhookEvents to update
+   */
+  where?: Prisma.PaymentWebhookEventWhereInput
+  /**
+   * Limit how many PaymentWebhookEvents to update.
+   */
+  limit?: number
+}
+
+/**
+ * PaymentWebhookEvent updateManyAndReturn
+ */
+export type PaymentWebhookEventUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PaymentWebhookEvent
+   */
+  select?: Prisma.PaymentWebhookEventSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the PaymentWebhookEvent
+   */
+  omit?: Prisma.PaymentWebhookEventOmit<ExtArgs> | null
   /**
    * The data used to update PaymentWebhookEvents.
    */

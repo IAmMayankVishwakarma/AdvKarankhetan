@@ -1,4 +1,5 @@
 # Code history
+
 - 2026-10-14: Resolved the main/themeChange package script conflict by retaining Webpack for both development and production builds.
 - 2026-10-13: Removed all visible phone numbers and phone links from the site footer, contact page, and legacy static pages while keeping email and LinkedIn contact options intact.
 
@@ -26,3 +27,51 @@
 - 2026-10-10: Fixed the locale configuration to support the required five-language routing set (English, Hindi, Romanian, Spanish, and Japanese), updated the language selector to the correct options, and added Romanian translations for the site.
 - 2026-10-10: Verified the live Google Calendar Primary Consultation booking page is set to 60-minute appointments. The website links to this hosted appointment schedule and does not control its duration; change the schedule duration to 45 minutes in the Google Calendar appointment schedule settings.
 - 2026-10-10: Added a multilingual, text-only “Recommended by” section to the home page with five supplied professional profiles, verified institutional roles where available, and clearly labeled placeholders instead of unprovided testimonials.
+
+### 2026-11-12 - Repair Supabase Prisma Client Provider Mismatch
+
+**Summary:**
+Regenerated Prisma Client from the current PostgreSQL schema after diagnosing stale MySQL provider metadata. The configured Supabase PostgreSQL connection was reachable before and after the fix.
+
+**Files Created:**
+
+- None.
+
+**Files Modified:**
+
+- `src/generated/prisma/**` (generated client artifacts).
+- `src/Codehistory/code.md`.
+
+**Functionality Added:**
+
+- None.
+
+**Existing Functionality Modified:**
+
+- Prisma now initializes with the PostgreSQL provider required by the active schema and `PrismaPg` adapter.
+
+**Dependencies:**
+
+- None.
+
+**Database Changes:**
+
+- None.
+
+**Security:**
+
+- Connectivity checks did not print database credentials or raw connection errors.
+
+**Testing:**
+
+- `npx prisma validate` passed.
+- `npx prisma generate` completed successfully.
+- Direct PostgreSQL `SELECT 1` passed.
+- A live Prisma query against the `User` table passed after regeneration.
+- `npm test` passed (6 tests).
+- `npm run lint` passed with one existing custom-font warning in `src/app/[locale]/layout.js`.
+- `npm run build` passed; Next.js emitted dependency cache warnings from `next-intl`.
+
+**Pending Tasks / Limitations:**
+
+- The unreferenced root `db.js` still uses `SUPABASE_URL` and `SUPABASE_API_KEY`; the application uses Prisma with `SUPABASE_DB_URL`. That legacy file was not changed.
