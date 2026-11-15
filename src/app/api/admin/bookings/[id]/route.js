@@ -5,6 +5,7 @@ import {
   businessDayRange,
   dayRange,
   getBusinessSettings,
+  isBusinessWeekday,
   lockAvailabilityDay,
   parseDateKey,
   parseTime,
@@ -70,6 +71,9 @@ export async function PATCH(request, { params }) {
     const date = parseDateKey(dateKey);
     if (!date || parseTime(time) === null) {
       return Response.json({ error: "Select a valid appointment date and time." }, { status: 400 });
+    }
+    if (!isBusinessWeekday(dateKey)) {
+      return Response.json({ error: "The selected date or time is unavailable." }, { status: 409 });
     }
     const settings = await getBusinessSettings(prisma);
     const startsAt = dateTimeInZoneToUtc(dateKey, time, settings.timeZone);

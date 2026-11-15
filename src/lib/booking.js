@@ -20,6 +20,11 @@ export function parseDateKey(value) {
   return date;
 }
 
+export function isBusinessWeekday(value) {
+  const date = parseDateKey(value);
+  return date !== null && date.getUTCDay() >= 1 && date.getUTCDay() <= 5;
+}
+
 export function parseTime(value) {
   if (typeof value !== "string" || !TIME_PATTERN.test(value)) return null;
   const [hours, minutes] = value.split(":").map(Number);

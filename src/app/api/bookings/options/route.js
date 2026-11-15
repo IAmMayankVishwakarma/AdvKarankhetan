@@ -5,6 +5,7 @@ import {
   getBusinessSettings,
   parseDateKey,
   dayRange,
+  isBusinessWeekday,
 } from "@/lib/booking";
 import { prisma } from "@/lib/prisma";
 
@@ -78,7 +79,10 @@ export async function GET() {
       const holiday = holidaysByDate.get(date);
       const maxMeetings = day?.maxMeetings ?? settings.defaultMaxMeetings;
       const bookedCount = counts.get(date) ?? 0;
-      const isAvailable = (day?.isAvailable ?? true) && !holiday && bookedCount < maxMeetings;
+      const isAvailable = isBusinessWeekday(date) &&
+        (day?.isAvailable ?? true) &&
+        !holiday &&
+        bookedCount < maxMeetings;
       return {
         date,
         available: isAvailable,

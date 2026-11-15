@@ -124,8 +124,9 @@ restore into a separate project, not an unreviewed destructive reset.
 ## Validation
 
 Run `npm test`, `npm run lint`, `npx prisma validate`, and `npm run build`.
-Prisma generation and production builds do not need a reachable database;
-database migrations and CRUD/RLS integration tests do.
+The build generates the ignored Prisma client before compiling; Prisma
+generation and production builds do not need a reachable database. Database
+migrations and CRUD/RLS integration tests do.
 The automated tests cover the date/timezone helpers; payment-provider behavior
 still requires Razorpay test credentials and webhook testing in the provider
 dashboard.

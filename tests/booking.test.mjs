@@ -5,6 +5,7 @@ import {
   businessDayRange,
   dateKeyInZone,
   dateTimeInZoneToUtc,
+  isBusinessWeekday,
   parseDateKey,
   parseTime,
 } from "../src/lib/booking.js";
@@ -54,4 +55,11 @@ test("validates 24-hour booking times", () => {
   assert.equal(parseTime("09:30"), 570);
   assert.equal(parseTime("24:00"), null);
   assert.equal(parseTime("9:30"), null);
+});
+
+test("allows weekdays and rejects weekends as business days", () => {
+  assert.equal(isBusinessWeekday("2026-11-13"), true);
+  assert.equal(isBusinessWeekday("2026-11-14"), false);
+  assert.equal(isBusinessWeekday("2026-11-15"), false);
+  assert.equal(isBusinessWeekday("invalid"), false);
 });

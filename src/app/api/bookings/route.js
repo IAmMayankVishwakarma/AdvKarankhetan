@@ -6,6 +6,7 @@ import {
   businessDayRange,
   dayRange,
   getBusinessSettings,
+  isBusinessWeekday,
   lockAvailabilityDay,
   parseDateKey,
   parseTime,
@@ -115,6 +116,9 @@ export async function POST(request) {
   const date = parseDateKey(dateKey);
   if (!serviceId || !date || parseTime(time) === null) {
     return errorResponse("Select a valid service, date, and time.");
+  }
+  if (!isBusinessWeekday(dateKey)) {
+    return errorResponse("This date is unavailable.", 409);
   }
 
   try {

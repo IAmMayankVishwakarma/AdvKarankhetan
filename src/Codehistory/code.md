@@ -1,5 +1,58 @@
 # Code history
 
+### 2026-11-14 - Website Functionality Audit and Weekday Booking Enforcement
+
+**Summary:**
+Audited the existing authentication, booking, payment, calendar, admin, customer, pricing, and notification implementation. Enforced the stated Monday-Friday business schedule for customer-visible availability, new bookings, and customer/admin rescheduling. The broader audit identified missing or incomplete workflows that need business/provider decisions or setup before implementation.
+
+**Files Created:**
+- None.
+
+**Files Modified:**
+- `src/lib/booking.js`
+- `src/app/api/bookings/options/route.js`
+- `src/app/api/bookings/route.js`
+- `src/app/api/bookings/[id]/route.js`
+- `src/app/api/admin/bookings/[id]/route.js`
+- `tests/booking.test.mjs`
+- `src/Codehistory/code.md`
+
+**Functionality Added:**
+- Added a reusable weekday check and prevented Saturday/Sunday availability and booking/rescheduling.
+- Added focused coverage for weekdays, weekends, and invalid date keys.
+
+**Existing Functionality Modified:**
+- Weekend dates now appear unavailable and are rejected by booking and rescheduling endpoints, including admin rescheduling.
+- Existing free-consultation, cancellation, payment-provider, and service-pricing behavior was not changed.
+
+**Dependencies:**
+- None.
+
+**Database Changes:**
+- None.
+
+**API Changes:**
+- Booking options report weekend dates as unavailable; booking and rescheduling endpoints reject them with the existing unavailable-date response.
+
+**Security:**
+- No new security mechanism was introduced. Weekend checks are enforced server-side, not only in the booking UI.
+
+**Testing:**
+- `npm test` - passed (7 tests).
+- `npm run lint` - passed with one existing warning in `src/app/[locale]/layout.js`.
+- `npx prisma validate` - passed.
+- `npm run build` - passed, including Prisma generation.
+- `git diff --check` reported a trailing blank line in the pre-existing user-edited `src/app/[locale]/services/page.module.css`; that unrelated file was left unchanged.
+
+**Pending Tasks / Limitations:**
+- Google OAuth, password-reset delivery, and outbound email are not implemented; Resend/Google variables are placeholders only.
+- The repository has no Google Calendar/Meet API integration. The current website booking flow does not synchronize with the external appointment link or receive its confirmation.
+- Pricing-page packages are not mapped to database-backed bookable services; the bookable service catalog is admin-managed and currently supports INR.
+- Admin customer management/ban controls, monthly holiday calendar/import, public-holiday categories, and admin/customer calendar summaries are not implemented.
+- International payment currency handling is not configured.
+- Approval/configuration is needed before implementing provider-based email/Calendar integrations and before mapping packages or selecting regional holiday coverage.
+
+- 2026-11-14: Fixed clean-build failures from the intentionally ignored generated Prisma client by running `prisma generate` before `next build`, clarified build-time client generation in the README, and verified Prisma generation and the production build.
 - 2026-10-29: Switched the Prisma runtime adapter and schema provider from MariaDB/MySQL to Supabase PostgreSQL, deferred client initialization so builds need no database credentials, added a relational schema migration with check constraints and RLS enabled while denying direct API-role table access, translated MySQL-specific locking queries, bounded and tested Razorpay webhook request bodies, added standard HTTP security headers, upgraded Next.js and transitive dependencies to resolve all npm audit advisories, updated database setup documentation, and retained legacy migration histories without applying them. Existing production data and Supabase project access were not available for migration or integration verification.
 - 2026-10-28: Aligned the authenticated customer menu in the responsive navbar, closed header dropdowns on selection/outside click/Escape/navigation, and reorganized the admin dashboard into an icon-led responsive sidebar with preserved booking and configuration workflows.
 - 2026-10-26: Made first-time booking settings initialization resilient to simultaneous requests by handling the unique-key race; confirmed production health, unauthenticated 401 responses, regular-user admin 403 response, and booking behavior.
