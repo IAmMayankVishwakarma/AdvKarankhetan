@@ -157,6 +157,32 @@
   font-size: 13px;
 }
 
+.scheduleSummary {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.scheduleSummary article {
+  display: grid;
+  gap: 4px;
+  padding: 13px;
+  border: 1px solid var(--s);
+  border-radius: 10px;
+  background: var(--o);
+}
+
+.scheduleSummary span {
+  color: #53667e;
+  font-size: 12px;
+}
+
+.scheduleSummary strong {
+  color: var(--n);
+  font-size: 14px;
+}
+
 .panel {
   padding: clamp(18px, 3vw, 28px);
   border: 1px solid var(--s);
@@ -323,6 +349,10 @@
 
   .stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .scheduleSummary {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .form,

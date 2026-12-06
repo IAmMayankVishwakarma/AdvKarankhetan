@@ -1,0 +1,689 @@
+.wrapper {
+  display: grid;
+  gap: 20px;
+}
+
+.intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.intro h2 {
+  margin: 4px 0 5px;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.intro p {
+  margin: 0;
+  color: #53667e;
+  font-size: 14px;
+}
+
+.eyebrow {
+  color: var(--g);
+  font: 600 11px/1.4 "DM Sans", sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.policy {
+  display: grid;
+  flex: 0 0 auto;
+  gap: 7px;
+  padding: 12px 15px;
+  border: 1px solid var(--s);
+  border-radius: 12px;
+  background: var(--o);
+  color: var(--n);
+  font-size: 13px;
+}
+
+.policy span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.policy svg {
+  color: var(--g);
+}
+
+.calendarLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.8fr);
+  align-items: start;
+  gap: 18px;
+}
+
+.calendarPanel,
+.detailsPanel {
+  min-width: 0;
+  padding: clamp(16px, 2vw, 24px);
+  border: 1px solid var(--s);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 26px rgb(12 30 53 / 4%);
+}
+
+.monthToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.monthToolbar h3 {
+  margin: 3px 0 0;
+  color: var(--n);
+  font: 500 clamp(1.2rem, 2vw, 1.55rem)/1.25 "DM Sans", sans-serif;
+}
+
+.monthActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.todayButton,
+.iconButton {
+  display: inline-flex;
+  min-width: 42px;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--s);
+  border-radius: 9px;
+  background: white;
+  color: var(--n);
+  font: 500 13px "DM Sans", sans-serif;
+  cursor: pointer;
+}
+
+.todayButton {
+  padding-inline: 12px;
+}
+
+.todayButton:hover,
+.iconButton:hover {
+  border-color: var(--g);
+  background: var(--o);
+}
+
+.todayButton:disabled,
+.iconButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.calendarGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.weekday {
+  padding: 6px 2px;
+  color: #708098;
+  font: 600 11px "DM Sans", sans-serif;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.day {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: clamp(64px, 7vw, 88px);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  overflow: hidden;
+  padding: 9px 8px 11px;
+  border: 1px solid var(--s);
+  border-radius: 9px;
+  background: white;
+  color: var(--n);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+
+.day:hover {
+  border-color: var(--g);
+  background: var(--o);
+}
+
+.day:focus-visible {
+  outline: 3px solid var(--g);
+  outline-offset: 1px;
+}
+
+.outsideMonth {
+  background: #f9fbfd;
+  color: #8190a3;
+}
+
+.selectedDay,
+.selectedDay:hover {
+  border-color: var(--n);
+  background: var(--n);
+  color: white;
+}
+
+.holidayDay:not(.selectedDay) {
+  border-color: #e4d3b4;
+  background: #fbf7f0;
+}
+
+.availableDay:not(.selectedDay) .dayNumber {
+  color: var(--t);
+}
+
+.dayNumber {
+  font: 600 14px/1 "DM Sans", sans-serif;
+}
+
+.bookingCount,
+.openLabel,
+.emptyLabel,
+.holidayLabel {
+  max-width: 100%;
+  overflow: hidden;
+  color: #53667e;
+  font: 500 10px/1.3 "DM Sans", sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bookingCount {
+  color: var(--b);
+}
+
+.openLabel {
+  color: var(--t);
+}
+
+.holidayLabel {
+  color: #80633b;
+}
+
+.selectedDay .bookingCount,
+.selectedDay .openLabel,
+.selectedDay .emptyLabel,
+.selectedDay .holidayLabel {
+  color: white;
+}
+
+.capacityBar {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  left: 8px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--s);
+}
+
+.capacityBar::after {
+  display: block;
+  width: var(--capacity-fill);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--b);
+  content: "";
+}
+
+.selectedDay .capacityBar {
+  background: rgb(255 255 255 / 28%);
+}
+
+.selectedDay .capacityBar::after {
+  background: var(--g);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-top: 16px;
+  color: #53667e;
+  font-size: 12px;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.legendOpen {
+  background: var(--t);
+}
+
+.legendBooked {
+  background: var(--b);
+}
+
+.legendHoliday {
+  background: var(--g);
+}
+
+.selectedHeading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.selectedIcon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--o);
+  color: var(--b);
+}
+
+.selectedHeading h3 {
+  margin: 3px 0 0;
+  font: 500 17px/1.35 "DM Sans", sans-serif;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 6px 10px;
+  border: 1px solid var(--s);
+  border-radius: 99px;
+  color: #53667e;
+  font: 600 12px "DM Sans", sans-serif;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8190a3;
+}
+
+.statusOpen .statusDot {
+  background: var(--t);
+}
+
+.statusHoliday .statusDot,
+.statusFull .statusDot {
+  background: var(--g);
+}
+
+.statusClosed .statusDot,
+.statusWeekend .statusDot {
+  background: #708098;
+}
+
+.capacitySummary {
+  margin-top: 17px;
+  padding: 15px;
+  border-radius: 12px;
+  background: var(--o);
+}
+
+.capacityHeading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.capacityHeading strong {
+  color: var(--n);
+  font-size: 1.4rem;
+}
+
+.capacityHeading strong span,
+.capacityHeading > span {
+  color: #53667e;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.progress {
+  height: 7px;
+  overflow: hidden;
+  margin-top: 10px;
+  border-radius: 99px;
+  background: #d7e1ed;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--b);
+}
+
+.capacitySummary p {
+  margin: 8px 0 0;
+  color: #53667e;
+  font-size: 12px;
+}
+
+.appointmentSection,
+.dateControls,
+.holidayForm {
+  margin-top: 20px;
+  padding-top: 17px;
+  border-top: 1px solid var(--s);
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sectionHeading h4 {
+  margin: 0;
+  color: var(--n);
+  font: 600 14px "DM Sans", sans-serif;
+}
+
+.sectionHeading > span {
+  color: #708098;
+  font-size: 12px;
+}
+
+.appointmentList {
+  display: grid;
+  gap: 9px;
+  max-height: 310px;
+  overflow-y: auto;
+  margin-top: 11px;
+}
+
+.appointment {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 4px 10px;
+  padding: 11px;
+  border: 1px solid var(--s);
+  border-radius: 10px;
+}
+
+.appointmentTime {
+  grid-row: span 2;
+  color: var(--b);
+  font: 600 12px/1.4 "DM Sans", sans-serif;
+}
+
+.appointmentInfo {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.appointmentInfo strong {
+  overflow-wrap: anywhere;
+  color: var(--n);
+  font: 600 13px "DM Sans", sans-serif;
+}
+
+.appointmentInfo span,
+.appointmentMeta {
+  overflow-wrap: anywhere;
+  color: #53667e;
+  font-size: 11px;
+}
+
+.appointmentMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 9px;
+  grid-column: 2;
+}
+
+.emptyState,
+.moreNotice,
+.pastNotice {
+  margin: 10px 0 0;
+  color: #708098;
+  font-size: 12px;
+}
+
+.limitControl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 11px;
+}
+
+.stepper {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid var(--s);
+  border-radius: 9px;
+}
+
+.stepper button {
+  width: 42px;
+  height: 40px;
+  border: 0;
+  background: var(--o);
+  color: var(--n);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.stepper button:hover:not(:disabled) {
+  background: #dce7f3;
+}
+
+.stepper button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.stepper strong {
+  min-width: 42px;
+  color: var(--n);
+  font: 600 14px "DM Sans", sans-serif;
+  text-align: center;
+}
+
+.saveButton,
+.closeButton,
+.removeButton {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--g);
+  border-radius: 9px;
+  background: var(--g);
+  color: var(--n);
+  font: 600 12px "DM Sans", sans-serif;
+  cursor: pointer;
+}
+
+.closeButton {
+  width: 100%;
+  margin-top: 9px;
+  border-color: #c5d1df;
+  background: white;
+}
+
+.removeButton {
+  border-color: #c5d1df;
+  background: white;
+}
+
+.saveButton:disabled,
+.closeButton:disabled,
+.removeButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.holidayForm label {
+  display: block;
+  margin-top: 12px;
+  color: #53667e;
+  font-size: 12px;
+}
+
+.holidayForm textarea {
+  width: 100%;
+  min-height: 72px;
+  margin-top: 6px;
+  padding: 10px 11px;
+  resize: vertical;
+  border: 1px solid #b9c8dc;
+  border-radius: 9px;
+  background: white;
+  color: var(--n);
+  font: 400 13px/1.5 "DM Sans", sans-serif;
+}
+
+.holidayActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.googleNotice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px 17px;
+  border: 1px solid #d5e0ed;
+  border-radius: 12px;
+  background: #f7f9fc;
+  color: var(--n);
+}
+
+.googleNotice > svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--b);
+}
+
+.googleNotice strong {
+  font: 600 13px "DM Sans", sans-serif;
+}
+
+.googleNotice p {
+  margin: 4px 0 0;
+  color: #53667e;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.error {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border: 1px solid #e7b6b6;
+  border-radius: 9px;
+  background: #fff5f5;
+  color: #8d2525;
+  font-size: 13px;
+}
+
+@media (max-width: 1040px) {
+  .calendarLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .intro {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .policy {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .day {
+    min-height: 60px;
+    gap: 5px;
+    padding: 7px 5px 10px;
+    border-radius: 7px;
+  }
+
+  .dayNumber {
+    font-size: 12px;
+  }
+
+  .bookingCount,
+  .openLabel,
+  .emptyLabel,
+  .holidayLabel {
+    font-size: 9px;
+  }
+
+  .capacityBar {
+    right: 5px;
+    left: 5px;
+  }
+}
+
+@media (max-width: 420px) {
+  .calendarPanel,
+  .detailsPanel {
+    padding: 13px 10px;
+  }
+
+  .calendarGrid {
+    gap: 3px;
+  }
+
+  .day {
+    min-height: 54px;
+    padding-inline: 4px;
+  }
+
+  .weekday {
+    font-size: 9px;
+  }
+
+  .policy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .monthActions {
+    gap: 4px;
+  }
+
+  .todayButton {
+    min-width: 38px;
+    padding-inline: 8px;
+  }
+
+  .iconButton {
+    min-width: 36px;
+    min-height: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day {
+    transition: none;
+  }
+}

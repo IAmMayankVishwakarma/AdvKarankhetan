@@ -57,7 +57,10 @@ const Services = async () => {
           <span className={site.eyebrow}>{services("titleLabel")}</span>
           <div className={site.grid}>
             {services.raw("cards").map((card) => (
-              <div className={`${site.card} ${styles.serviceCard}`} key={card.title}>
+              <div
+                className={`${site.card} ${styles.serviceCard}`}
+                key={card.title}
+              >
                 <h3>{card.title}</h3>
                 <p>{card.description}</p>
                 <div className={styles.serviceTags}>
@@ -77,7 +80,9 @@ const Services = async () => {
           <h2>{services("whyTitle")}</h2>
           <ul className={site.list}>
             {services.raw("whyList").map((item) => (
-              <li key={item}>{item}</li>
+              <li key={item}>
+                {item}
+              </li>
             ))}
           </ul>
         </div>

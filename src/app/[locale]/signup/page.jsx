@@ -5,6 +5,7 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function SignupPage() {
-  return <AuthForm mode="signup" />;
+export default async function SignupPage({ searchParams }) {
+  const query = await searchParams;
+  return <AuthForm mode="signup" googleError={query.error === "google"} />;
 }

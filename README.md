@@ -77,7 +77,9 @@ receive the `USER` role. Users can book at `/en/book` and view their own booking
 at `/en/account`; account ownership is checked on the server. The first booking
 is made free and consumes eligibility immediately; cancellation does not restore
 it. Bookings use the configured business timezone, daily limits, operating hours,
-and holidays. Defaults are Asia/Kolkata, 09:00–17:00, and four bookings per day.
+and holidays. New appointments are restricted to India Standard Time, 09:00–17:00,
+with a hard maximum of 12 per day. Administrators may set a lower daily limit or
+close a date.
 
 To create the first administrator safely:
 
@@ -89,8 +91,42 @@ To create the first administrator safely:
 
 The account can then access `/en/admin`. Admin APIs independently enforce the
 `ADMIN` role. The dashboard manages service/pricing, business defaults, daily
-availability, holidays, and appointment status/rescheduling. Set per-date
-availability to closed or set its capacity to zero to stop bookings that day.
+availability, holidays, and appointment status/rescheduling. The appointment
+calendar combines booked appointments, daily capacity, and holidays; select a
+date to adjust its limit, close it, or add/update a holiday without entering a
+date manually. Apply pending Supabase migrations with `npx supabase db push`
+before deploying scheduling changes.
+
+The admin calendar currently shows appointments created on this site. Google
+Calendar event sync is not connected yet. A server-side API key can read only a
+public calendar; private calendar access requires a separate read-only OAuth
+authorization. Do not expose calendar credentials in browser code.
+
+## Google sign-in
+
+Google sign-in uses the server-side OpenID Connect Authorization Code flow.
+In Google Cloud Console, configure an OAuth consent screen and create an OAuth
+client ID of type **Web application**. Add the exact local callback
+`http://localhost:3000/api/auth/google/callback` and your production callback
+`https://your-domain.example/api/auth/google/callback` as authorized redirect
+URIs. Set these server-only variables for each environment:
+
+```env
+GOOGLE_CLIENT_ID=""
+GOOGLE_CLIENT_SECRET=""
+GOOGLE_REDIRECT_URI="http://localhost:3000/api/auth/google/callback"
+```
+
+For production, set `GOOGLE_REDIRECT_URI` to the registered HTTPS callback.
+The application requests only `openid email profile`, uses state, nonce, and
+PKCE, and validates Google's signed ID token before using its identity. Google
+accounts are stored in the `OAuthAccount` table; new accounts always receive the
+`USER` role and use the application's existing server-side sessions. Existing
+email/password accounts are not automatically linked: sign-in with a matching
+email is rejected until a secure account-linking workflow is explicitly added.
+Apply the additive Supabase migration with the existing reviewed
+`npx supabase db push` procedure before deploying the OAuth code. Do not apply
+the historical Prisma SQLite/MySQL migrations.
 
 ## Razorpay
 
@@ -110,6 +146,13 @@ Subscribe to `payment.captured`, `payment.failed`, `refund.processed`, and
 details are fetched from Razorpay before confirming a booking. Webhook event IDs
 are stored uniquely to make deliveries idempotent.
 
+Use Razorpay test-mode API keys for staging and verify the full checkout before
+switching to live-mode keys. Keep `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET`
+server-side; the application sends only the public Key ID to Checkout. Set
+`RAZORPAY_WEBHOOK_SECRET` to the webhook secret configured in the Razorpay
+Dashboard (it is separate from the API Key Secret). The webhook URL must be
+reachable by Razorpay; localhost is not sufficient for webhook delivery.
+
 The 15-minute pending reservation expires; a late captured payment is not allowed
 to confirm an expired booking and requires support to arrange any refund. Cancelling
 a paid appointment does not automatically issue a refund. Email notifications,
@@ -124,8 +167,9 @@ restore into a separate project, not an unreviewed destructive reset.
 ## Validation
 
 Run `npm test`, `npm run lint`, `npx prisma validate`, and `npm run build`.
-Prisma generation and production builds do not need a reachable database;
-database migrations and CRUD/RLS integration tests do.
+The build generates the ignored Prisma client before compiling; Prisma
+generation and production builds do not need a reachable database. Database
+migrations and CRUD/RLS integration tests do.
 The automated tests cover the date/timezone helpers; payment-provider behavior
 still requires Razorpay test credentials and webhook testing in the provider
 dashboard.

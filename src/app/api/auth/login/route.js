@@ -40,7 +40,7 @@ export async function POST(request) {
     const passwordMatches =
       user && (await verifyPassword(password, user.passwordHash));
 
-    if (!passwordMatches || user.status !== "ACTIVE") {
+    if (!passwordMatches || user.status !== "ACTIVE" || user.blockedAt) {
       return Response.json(
         { error: "Invalid email or password." },
         { status: 401 },

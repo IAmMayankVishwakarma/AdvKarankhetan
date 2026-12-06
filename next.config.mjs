@@ -6,6 +6,9 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.js");
 const nextConfig = {
   /* config options here */
   reactCompiler: true,
+  experimental: {
+    agentUpgrade: "security",
+  },
   async headers() {
     return [
       {
