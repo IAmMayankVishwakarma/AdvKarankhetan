@@ -1,5 +1,11 @@
 import { authorizeAdmin } from "@/lib/auth";
-import { getBusinessSettings, parseTime } from "@/lib/booking";
+import {
+  BUSINESS_CLOSE_TIME,
+  BUSINESS_OPEN_TIME,
+  BUSINESS_TIME_ZONE,
+  MAX_DAILY_APPOINTMENTS,
+  getBusinessSettings,
+} from "@/lib/booking";
 import { readJsonBody, rejectCrossOriginRequest } from "@/lib/http";
 import { prisma } from "@/lib/prisma";
 
@@ -26,24 +32,19 @@ export async function PUT(request) {
   if (parsed.error) return Response.json({ error: parsed.error }, { status: parsed.status });
   const body = parsed.body;
   const timeZone = typeof body?.timeZone === "string" ? body.timeZone.trim() : "";
-  try {
-    new Intl.DateTimeFormat("en", { timeZone });
-  } catch {
-    return Response.json({ error: "Choose a valid timezone." }, { status: 400 });
-  }
   if (
+    timeZone !== BUSINESS_TIME_ZONE ||
+    body.defaultOpenTime !== BUSINESS_OPEN_TIME ||
+    body.defaultCloseTime !== BUSINESS_CLOSE_TIME ||
     !Number.isSafeInteger(body.defaultMaxMeetings) ||
     body.defaultMaxMeetings < 0 ||
-    body.defaultMaxMeetings > 100 ||
-    parseTime(body.defaultOpenTime) === null ||
-    parseTime(body.defaultCloseTime) === null ||
-    parseTime(body.defaultOpenTime) >= parseTime(body.defaultCloseTime) ||
+    body.defaultMaxMeetings > MAX_DAILY_APPOINTMENTS ||
     !Number.isSafeInteger(body.cancellationHours) ||
     body.cancellationHours < 0 ||
     body.cancellationHours > 720 ||
     typeof body.allowReschedule !== "boolean"
   ) {
-    return Response.json({ error: "Enter valid operating and cancellation settings." }, { status: 400 });
+    return Response.json({ error: "Use India Standard Time, 09:00–17:00, and a daily limit up to 12." }, { status: 400 });
   }
   try {
     await getBusinessSettings(prisma);

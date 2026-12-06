@@ -4,7 +4,9 @@ import {
   dateKeyInZone,
   dateTimeInZoneToUtc,
   businessDayRange,
+  capDailyAppointmentLimit,
   dayRange,
+  getEffectiveBusinessHours,
   getBusinessSettings,
   isBusinessWeekday,
   lockAvailabilityDay,
@@ -173,13 +175,16 @@ export async function POST(request) {
       if (holiday) {
         throw Object.assign(new Error("This date is unavailable."), { status: 409 });
       }
-      const opening = parseTime(availability.opensAt ?? settings.defaultOpenTime);
-      const closing = parseTime(availability.closesAt ?? settings.defaultCloseTime);
+      const hours = getEffectiveBusinessHours(
+        availability.opensAt ?? settings.defaultOpenTime,
+        availability.closesAt ?? settings.defaultCloseTime,
+      );
+      const maxMeetings = capDailyAppointmentLimit(availability.maxMeetings);
       if (
-        opening === null ||
-        closing === null ||
-        startMinutes < opening ||
-        endMinutes > closing
+        !hours ||
+        maxMeetings === null ||
+        startMinutes < hours.openMinutes ||
+        endMinutes > hours.closeMinutes
       ) {
         throw Object.assign(new Error("Choose a time within the available hours."), { status: 409 });
       }
@@ -206,7 +211,7 @@ export async function POST(request) {
           },
         }),
       ]);
-      if (dailyCount >= availability.maxMeetings) {
+      if (dailyCount >= maxMeetings) {
         throw Object.assign(new Error("No appointments remain for this date."), { status: 409 });
       }
       if (overlapCount > 0) {

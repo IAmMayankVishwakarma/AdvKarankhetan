@@ -2,10 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readRawBody } from "../src/lib/http.js";
 import {
+  capDailyAppointmentLimit,
   businessDayRange,
   dateKeyInZone,
   dateTimeInZoneToUtc,
+  getEffectiveBusinessHours,
   isBusinessWeekday,
+  MAX_DAILY_APPOINTMENTS,
   parseDateKey,
   parseTime,
 } from "../src/lib/booking.js";
@@ -55,6 +58,26 @@ test("validates 24-hour booking times", () => {
   assert.equal(parseTime("09:30"), 570);
   assert.equal(parseTime("24:00"), null);
   assert.equal(parseTime("9:30"), null);
+});
+
+test("caps daily appointments at 12 and keeps business hours within India time", () => {
+  assert.equal(MAX_DAILY_APPOINTMENTS, 12);
+  assert.equal(capDailyAppointmentLimit(20), 12);
+  assert.equal(capDailyAppointmentLimit(8), 8);
+  assert.equal(capDailyAppointmentLimit(-1), null);
+  assert.deepEqual(getEffectiveBusinessHours("08:00", "18:00"), {
+    opensAt: "09:00",
+    closesAt: "17:00",
+    openMinutes: 540,
+    closeMinutes: 1020,
+  });
+  assert.deepEqual(getEffectiveBusinessHours("10:00", "16:00"), {
+    opensAt: "10:00",
+    closesAt: "16:00",
+    openMinutes: 600,
+    closeMinutes: 960,
+  });
+  assert.equal(getEffectiveBusinessHours("17:00", "18:00"), null);
 });
 
 test("allows weekdays and rejects weekends as business days", () => {

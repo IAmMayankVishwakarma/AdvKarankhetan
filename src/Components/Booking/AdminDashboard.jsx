@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import {
   BriefcaseBusiness,
   CalendarDays,
-  CalendarOff,
   ClipboardList,
   LayoutDashboard,
   Menu,
@@ -12,6 +11,7 @@ import {
   X,
 } from "lucide-react";
 import styles from "./Booking.module.css";
+import AppointmentCalendar from "./AppointmentCalendar";
 import adminStyles from "./AdminDashboard.module.css";
 
 const navigationGroups = [
@@ -30,15 +30,14 @@ const navigationGroups = [
     label: "Scheduling",
     items: [
       { id: "settings", label: "Business settings", icon: Settings },
-      { id: "availability", label: "Date availability", icon: CalendarDays },
-      { id: "holidays", label: "Holidays and closures", icon: CalendarOff },
+      { id: "calendar", label: "Appointment calendar", icon: CalendarDays },
     ],
   },
 ];
 
 const initialSettings = {
   timeZone: "Asia/Kolkata",
-  defaultMaxMeetings: 4,
+  defaultMaxMeetings: 12,
   defaultOpenTime: "09:00",
   defaultCloseTime: "17:00",
   cancellationHours: 24,
@@ -63,28 +62,24 @@ function dateText(value, timeZone = "Asia/Kolkata") {
 export default function AdminDashboard() {
   const [services, setServices] = useState([]);
   const [bookings, setBookings] = useState([]);
-  const [holidays, setHolidays] = useState([]);
   const [settings, setSettings] = useState(initialSettings);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   const [paymentFilter, setPaymentFilter] = useState("");
-  const [dateFilter, setDateFilter] = useState("");
   const [busy, setBusy] = useState(false);
   const [activeSection, setActiveSection] = useState("overview");
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   async function refresh() {
-    const [serviceData, bookingData, holidayData, settingsData] = await Promise.all([
+    const [serviceData, bookingData, settingsData] = await Promise.all([
       request("/api/admin/services"),
       request("/api/admin/bookings"),
-      request("/api/admin/holidays"),
       request("/api/admin/settings"),
     ]);
     setServices(serviceData.services);
     setBookings(bookingData.bookings);
-    setHolidays(holidayData.holidays);
     setSettings(settingsData.settings);
   }
 
@@ -93,14 +88,12 @@ export default function AdminDashboard() {
     Promise.all([
       request("/api/admin/services"),
       request("/api/admin/bookings"),
-      request("/api/admin/holidays"),
       request("/api/admin/settings"),
     ])
-      .then(([serviceData, bookingData, holidayData, settingsData]) => {
+      .then(([serviceData, bookingData, settingsData]) => {
         if (!active) return;
         setServices(serviceData.services);
         setBookings(bookingData.bookings);
-        setHolidays(holidayData.holidays);
         setSettings(settingsData.settings);
       })
       .catch((loadError) => {
@@ -173,32 +166,6 @@ export default function AdminDashboard() {
     }, "Business settings saved.");
   }
 
-  async function saveAvailability(event) {
-    await submit(event, async (form) => {
-      const body = Object.fromEntries(new FormData(form));
-      await request("/api/admin/availability", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...body,
-          maxMeetings: Number(body.maxMeetings),
-          isAvailable: body.isAvailable === "on",
-        }),
-      });
-    }, "Date availability saved.");
-  }
-
-  async function saveHoliday(event) {
-    await submit(event, async (form) => {
-      const body = Object.fromEntries(new FormData(form));
-      await request("/api/admin/holidays", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-      });
-    }, "Holiday saved.");
-  }
-
   async function updateService(service, form) {
     const body = Object.fromEntries(new FormData(form));
     setError("");
@@ -260,18 +227,11 @@ export default function AdminDashboard() {
 
   const filteredBookings = bookings.filter((booking) => {
     const searchText = search.trim().toLowerCase();
-    const localDate = new Intl.DateTimeFormat("en-CA", {
-      timeZone: booking.timeZone,
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-    }).format(new Date(booking.startsAt));
     return (!searchText ||
       booking.user.name.toLowerCase().includes(searchText) ||
       booking.user.email.toLowerCase().includes(searchText)) &&
       (!statusFilter || booking.status === statusFilter) &&
-      (!paymentFilter || booking.paymentStatus === paymentFilter) &&
-      (!dateFilter || localDate === dateFilter);
+      (!paymentFilter || booking.paymentStatus === paymentFilter);
   });
   const upcoming = bookings.filter((booking) => booking.status === "CONFIRMED" && new Date(booking.startsAt) > new Date()).length;
   const cancelled = bookings.filter((booking) => booking.status === "CANCELLED").length;
@@ -379,51 +339,29 @@ export default function AdminDashboard() {
         <section className={adminStyles.panel} hidden={activeSection !== "settings"}>
           <h2>Business settings</h2>
           <form className={adminStyles.form} onSubmit={saveSettings}>
-            <label>Timezone<input name="timeZone" defaultValue={settings.timeZone} required /></label>
-            <label>Default daily limit<input name="defaultMaxMeetings" type="number" min="0" max="100" defaultValue={settings.defaultMaxMeetings} required /></label>
-            <label>Default opening time<input name="defaultOpenTime" type="time" defaultValue={settings.defaultOpenTime} required /></label>
-            <label>Default closing time<input name="defaultCloseTime" type="time" defaultValue={settings.defaultCloseTime} required /></label>
+            <input name="timeZone" type="hidden" defaultValue="Asia/Kolkata" />
+            <input name="defaultOpenTime" type="hidden" defaultValue="09:00" />
+            <input name="defaultCloseTime" type="hidden" defaultValue="17:00" />
+            <div className={adminStyles.scheduleSummary}>
+              <article><span>Time zone</span><strong>India Standard Time</strong></article>
+              <article><span>Appointment hours</span><strong>09:00–17:00</strong></article>
+              <article><span>Maximum per day</span><strong>12 appointments</strong></article>
+            </div>
+            <label>Default daily limit<input name="defaultMaxMeetings" type="number" min="0" max="12" defaultValue={settings.defaultMaxMeetings} required /></label>
             <label>Cancellation notice (hours)<input name="cancellationHours" type="number" min="0" max="720" defaultValue={settings.cancellationHours} required /></label>
             <label className={adminStyles.check}><input name="allowReschedule" type="checkbox" defaultChecked={settings.allowReschedule} /> Allow rescheduling</label>
             <button disabled={busy} type="submit">Save settings</button>
           </form>
         </section>
 
-        <section className={adminStyles.panel} hidden={activeSection !== "availability"}>
-          <h2>Date availability</h2>
-          <p>Dates without an override use the default hours and daily limit. Set a date to closed or set its limit to zero to stop new bookings.</p>
-          <form className={adminStyles.form} onSubmit={saveAvailability}>
-            <label>Date<input name="date" type="date" required /></label>
-            <label>Daily limit<input name="maxMeetings" type="number" min="0" max="100" defaultValue={settings.defaultMaxMeetings} required /></label>
-            <label>Opening time<input name="opensAt" type="time" defaultValue={settings.defaultOpenTime} required /></label>
-            <label>Closing time<input name="closesAt" type="time" defaultValue={settings.defaultCloseTime} required /></label>
-            <label className={adminStyles.check}><input name="isAvailable" type="checkbox" defaultChecked /> Open for bookings</label>
-            <button disabled={busy} type="submit">Save date</button>
-          </form>
-        </section>
-
-        <section className={adminStyles.panel} hidden={activeSection !== "holidays"}>
-          <h2>Holidays and closures</h2>
-          <form className={adminStyles.form} onSubmit={saveHoliday}>
-            <label>Date<input name="date" type="date" required /></label>
-            <label>Reason<input name="description" maxLength="180" required /></label>
-            <button disabled={busy} type="submit">Add / update holiday</button>
-          </form>
-          <ul className={adminStyles.holidays}>
-            {holidays.map((holiday) => (
-              <li key={holiday.id}>
-                <span>{new Date(holiday.date).toISOString().slice(0, 10)} — {holiday.description}</span>
-                <button className={adminStyles.secondary} onClick={async () => {
-                  try {
-                    await request(`/api/admin/holidays/${holiday.id}`, { method: "DELETE" });
-                    await refresh();
-                  } catch (deleteError) {
-                    setError(deleteError.message);
-                  }
-                }} type="button">Remove</button>
-              </li>
-            ))}
-          </ul>
+        <section className={adminStyles.panel} hidden={activeSection !== "calendar"}>
+          <AppointmentCalendar
+            onError={setError}
+            onMessage={setMessage}
+            onRefresh={refresh}
+            request={request}
+            settings={settings}
+          />
         </section>
 
         <section className={adminStyles.panel} hidden={activeSection !== "appointments"}>
@@ -442,7 +380,6 @@ export default function AdminDashboard() {
                 {["FREE", "UNPAID", "PAID", "FAILED", "REFUNDED", "PARTIALLY_REFUNDED"].map((status) => <option key={status}>{status}</option>)}
               </select>
             </label>
-            <label>Date<input type="date" value={dateFilter} onChange={(event) => setDateFilter(event.target.value)} /></label>
           </div>
           <div className={adminStyles.list}>
             {filteredBookings.map((booking) => (

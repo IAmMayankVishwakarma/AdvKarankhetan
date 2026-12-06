@@ -12,19 +12,23 @@ const initialVisibility = {
   confirmPassword: false,
 };
 
-export default function AuthForm({ mode }) {
+export default function AuthForm({ mode, googleError = false }) {
   const t = useTranslations("auth");
   const locale = useLocale();
   const isSignup = mode === "signup";
   const [visibility, setVisibility] = useState(initialVisibility);
-  const [formError, setFormError] = useState("");
+  const [formError, setFormError] = useState(
+    googleError ? t("googleError") : "",
+  );
   const [formNotice, setFormNotice] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isGoogleSubmitting, setIsGoogleSubmitting] = useState(false);
 
   async function handleSubmit(event) {
     event.preventDefault();
     setFormError("");
     setFormNotice("");
+    setIsGoogleSubmitting(false);
 
     const form = event.currentTarget;
     const password = form.querySelector("#password").value;
@@ -144,6 +148,29 @@ export default function AuthForm({ mode }) {
           <p className={styles.intro}>
             {isSignup ? t("signupDescription") : t("loginDescription")}
           </p>
+
+          <form
+            action="/api/auth/google"
+            className={styles.googleForm}
+            method="get"
+            onSubmit={() => {
+              clearFeedback();
+              setIsGoogleSubmitting(true);
+            }}
+          >
+            <input name="locale" type="hidden" value={locale} />
+            <button
+              className={styles.googleButton}
+              disabled={isGoogleSubmitting || isSubmitting}
+              type="submit"
+            >
+              <span aria-hidden="true" className={styles.googleMark}>G</span>
+              {isGoogleSubmitting ? t("googleLoading") : t("googleButton")}
+            </button>
+          </form>
+          <div aria-hidden="true" className={styles.divider}>
+            <span>{t("orContinueWith")}</span>
+          </div>
 
           <form
             action="#"

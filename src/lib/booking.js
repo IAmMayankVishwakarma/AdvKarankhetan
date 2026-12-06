@@ -3,6 +3,11 @@ import { randomUUID } from "node:crypto";
 const DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
 const TIME_PATTERN = /^([01]\d|2[0-3]):([0-5]\d)$/;
 
+export const BUSINESS_TIME_ZONE = "Asia/Kolkata";
+export const BUSINESS_OPEN_TIME = "09:00";
+export const BUSINESS_CLOSE_TIME = "17:00";
+export const MAX_DAILY_APPOINTMENTS = 12;
+
 export function parseDateKey(value) {
   if (typeof value !== "string") return null;
   const match = DATE_PATTERN.exec(value);
@@ -29,6 +34,39 @@ export function parseTime(value) {
   if (typeof value !== "string" || !TIME_PATTERN.test(value)) return null;
   const [hours, minutes] = value.split(":").map(Number);
   return hours * 60 + minutes;
+}
+
+function formatTime(minutes) {
+  return `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
+}
+
+export function getEffectiveBusinessHours(opensAt, closesAt) {
+  const configuredOpen = parseTime(opensAt);
+  const configuredClose = parseTime(closesAt);
+  if (
+    configuredOpen === null ||
+    configuredClose === null ||
+    configuredOpen >= configuredClose
+  ) {
+    return null;
+  }
+
+  const openMinutes = Math.max(configuredOpen, parseTime(BUSINESS_OPEN_TIME));
+  const closeMinutes = Math.min(configuredClose, parseTime(BUSINESS_CLOSE_TIME));
+  if (openMinutes >= closeMinutes) return null;
+
+  return {
+    opensAt: formatTime(openMinutes),
+    closesAt: formatTime(closeMinutes),
+    openMinutes,
+    closeMinutes,
+  };
+}
+
+export function capDailyAppointmentLimit(value) {
+  return Number.isSafeInteger(value) && value >= 0
+    ? Math.min(value, MAX_DAILY_APPOINTMENTS)
+    : null;
 }
 
 function getZonedParts(date, timeZone) {

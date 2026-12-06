@@ -5,6 +5,7 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function LoginPage() {
-  return <AuthForm mode="login" />;
+export default async function LoginPage({ searchParams }) {
+  const query = await searchParams;
+  return <AuthForm mode="login" googleError={query.error === "google"} />;
 }

@@ -11,7 +11,7 @@ model User {
   id                       String    @id @default(cuid())
   name                     String
   email                    String    @unique
-  passwordHash             String
+  passwordHash             String?
   role                     String    @default("USER")
   status                   String    @default("ACTIVE")
   blockedAt                DateTime?
@@ -19,10 +19,24 @@ model User {
   createdAt                DateTime  @default(now())
   updatedAt                DateTime  @updatedAt
   sessions                 Session[]
+  oauthAccounts            OAuthAccount[]
   resetTokens              PasswordResetToken[]
   bookings                 Booking[]
   bookingChanges           BookingChange[]
   auditLogs                AuditLog[]
+}
+
+model OAuthAccount {
+  id                String   @id @default(cuid())
+  provider          String
+  providerAccountId String
+  userId            String
+  createdAt         DateTime @default(now())
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@unique([provider, userId])
+  @@index([userId])
 }
 
 model Session {
@@ -146,7 +160,7 @@ model Holiday {
 model BusinessSetting {
   id                  String   @id @default("default")
   timeZone            String   @default("Asia/Kolkata")
-  defaultMaxMeetings  Int      @default(4)
+  defaultMaxMeetings  Int      @default(12)
   defaultOpenTime     String   @default("09:00")
   defaultCloseTime    String   @default("17:00")
   cancellationHours   Int      @default(24)

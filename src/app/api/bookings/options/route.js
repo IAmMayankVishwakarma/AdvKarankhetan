@@ -1,8 +1,10 @@
 import { getSessionUser } from "@/lib/auth";
 import {
   businessDayRange,
+  capDailyAppointmentLimit,
   dateKeyInZone,
   getBusinessSettings,
+  getEffectiveBusinessHours,
   parseDateKey,
   dayRange,
   isBusinessWeekday,
@@ -77,7 +79,16 @@ export async function GET() {
     const days = keys.map((date) => {
       const day = availabilityByDate.get(date);
       const holiday = holidaysByDate.get(date);
-      const maxMeetings = day?.maxMeetings ?? settings.defaultMaxMeetings;
+      const maxMeetings = capDailyAppointmentLimit(
+        day?.maxMeetings ?? settings.defaultMaxMeetings,
+      );
+      const hours = getEffectiveBusinessHours(
+        day?.opensAt ?? settings.defaultOpenTime,
+        day?.closesAt ?? settings.defaultCloseTime,
+      );
+      if (maxMeetings === null || !hours) {
+        throw new Error("Stored appointment settings are invalid.");
+      }
       const bookedCount = counts.get(date) ?? 0;
       const isAvailable = isBusinessWeekday(date) &&
         (day?.isAvailable ?? true) &&
@@ -88,8 +99,8 @@ export async function GET() {
         available: isAvailable,
         bookedCount,
         maxMeetings,
-        opensAt: day?.opensAt ?? settings.defaultOpenTime,
-        closesAt: day?.closesAt ?? settings.defaultCloseTime,
+        opensAt: hours.opensAt,
+        closesAt: hours.closesAt,
         holiday: holiday?.description ?? null,
       };
     });

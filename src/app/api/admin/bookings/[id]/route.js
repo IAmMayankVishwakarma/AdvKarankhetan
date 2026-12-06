@@ -3,7 +3,9 @@ import {
   dateKeyInZone,
   dateTimeInZoneToUtc,
   businessDayRange,
+  capDailyAppointmentLimit,
   dayRange,
+  getEffectiveBusinessHours,
   getBusinessSettings,
   isBusinessWeekday,
   lockAvailabilityDay,
@@ -104,16 +106,19 @@ export async function PATCH(request, { params }) {
     const saved = await prisma.$transaction(async (tx) => {
       const availability = await lockAvailabilityDay(tx, availabilityDate, settings);
       const holiday = await tx.holiday.findUnique({ where: { date: availabilityDate } });
-      const opening = parseTime(availability.opensAt ?? settings.defaultOpenTime);
-      const closing = parseTime(availability.closesAt ?? settings.defaultCloseTime);
+      const hours = getEffectiveBusinessHours(
+        availability.opensAt ?? settings.defaultOpenTime,
+        availability.closesAt ?? settings.defaultCloseTime,
+      );
+      const maxMeetings = capDailyAppointmentLimit(availability.maxMeetings);
       if (
         !availability.isAvailable ||
         holiday ||
-        opening === null ||
-        closing === null ||
-        startMinutes < opening ||
+        !hours ||
+        maxMeetings === null ||
+        startMinutes < hours.openMinutes ||
         endMinutes === null ||
-        endMinutes > closing
+        endMinutes > hours.closeMinutes
       ) {
         throw Object.assign(new Error("The selected date or time is unavailable."), { status: 409 });
       }
@@ -141,7 +146,7 @@ export async function PATCH(request, { params }) {
           },
         }),
       ]);
-      if (dailyCount >= availability.maxMeetings || overlaps > 0) {
+      if (dailyCount >= maxMeetings || overlaps > 0) {
         throw Object.assign(new Error("The selected time is full or conflicts with another appointment."), { status: 409 });
       }
       const booking = await tx.booking.update({

@@ -1,5 +1,11 @@
 import { authorizeAdmin } from "@/lib/auth";
-import { parseDateKey, parseTime, dayRange } from "@/lib/booking";
+import {
+  getEffectiveBusinessHours,
+  MAX_DAILY_APPOINTMENTS,
+  parseDateKey,
+  parseTime,
+  dayRange,
+} from "@/lib/booking";
 import { readJsonBody, rejectCrossOriginRequest } from "@/lib/http";
 import { prisma } from "@/lib/prisma";
 
@@ -38,15 +44,19 @@ export async function PUT(request) {
   const date = parseDateKey(body?.date);
   const opensAt = body?.opensAt;
   const closesAt = body?.closesAt;
+  const hours = getEffectiveBusinessHours(opensAt, closesAt);
   if (
     !date ||
     typeof body?.isAvailable !== "boolean" ||
     !Number.isSafeInteger(body.maxMeetings) ||
     body.maxMeetings < 0 ||
-    body.maxMeetings > 100 ||
+    body.maxMeetings > MAX_DAILY_APPOINTMENTS ||
     parseTime(opensAt) === null ||
     parseTime(closesAt) === null ||
-    parseTime(opensAt) >= parseTime(closesAt)
+    parseTime(opensAt) >= parseTime(closesAt) ||
+    !hours ||
+    hours.opensAt !== opensAt ||
+    hours.closesAt !== closesAt
   ) {
     return Response.json({ error: "Enter a valid date, capacity, and operating hours." }, { status: 400 });
   }
