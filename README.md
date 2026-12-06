@@ -70,6 +70,26 @@ review.
 The Next.js server adds `nosniff`, frame denial, referrer, and permissions
 headers. Configure HSTS at the HTTPS deployment edge.
 
+## Hostinger Node.js deployment
+
+For Hostinger's Linux build environment, install dependencies on the server
+from the lockfile with optional platform packages included:
+
+```text
+npm ci --include=optional
+npm run build
+```
+
+Do not upload a Windows `node_modules` directory to the Linux host. The lockfile
+includes the Linux GNU and musl SWC packages; installing on the target host lets
+npm select the matching native binary.
+
+If a build log reports that the SWC native-binding cache is not owned by the
+build user or is not mode `0700`, repair that exact cache directory in the
+Hostinger build environment/terminal as the Node.js app user. It must be a real
+directory, not a symlink. The app code cannot change ownership of a directory
+belonging to another system user.
+
 ## Accounts and appointments
 
 Visitors can register and log in at `/en/signup` and `/en/login`. New users always

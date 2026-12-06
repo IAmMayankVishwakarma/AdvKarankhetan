@@ -399,3 +399,47 @@ Added a one-time admin-only Google Calendar authorization and server-side event 
 - Review and apply the new Supabase migration before deploying this code. Configure the Google Calendar API, consent-screen scope, both callback URIs, and a durable server encryption key in each environment.
 - An admin must complete the one-time authorization using the Google account matching `GOOGLE_CALENDAR_ID`. Google external-app verification may be required; apps left in Testing can have refresh tokens expire after seven days.
 - Google sends an invitation, but whether it immediately appears on a guest's calendar depends on that guest's invitation settings. The integration does not create Google Meet links.
+
+### 2026-12-06 - Align Next.js Version for Hostinger Builds
+
+**Summary:**
+Corrected the Next.js version mismatch between `package.json` and the existing lockfile, and documented Linux-target dependency installation and SWC cache ownership requirements for Hostinger.
+
+**Files Created:**
+- None.
+
+**Files Modified:**
+- `package.json`
+- `README.md`
+- `src/Codehistory/code.md`
+
+**Files Deleted:**
+- None.
+
+**Functionality Added:**
+- Documented Hostinger Linux install/build commands using `npm ci --include=optional` so platform-native SWC packages are installed on the target host.
+
+**Existing Functionality Modified:**
+- `package.json` now pins Next.js to 16.5.0, matching `package-lock.json`, the installed package, and `eslint-config-next`. The lockfile already contained the Linux SWC optional packages and required no change.
+
+**Dependencies:**
+- No package added or upgraded; corrected the manifest to match the already locked Next.js 16.5.0 release.
+
+**Database Changes:**
+- None.
+
+**API Changes:**
+- None.
+
+**Security:**
+- No `.env` values or credentials were read or changed. Documented that the SWC cache must be a real directory owned by the build user with mode `0700`.
+
+**Testing:**
+- `npm ls next @swc/core --depth=2` - passed; Next.js and SWC dependency tree is consistent.
+- `npm run build` - passed locally with Next.js 16.5.0.
+- `npm test` - passed (24 tests).
+- `git diff --check` - passed.
+
+**Pending Tasks / Limitations:**
+- The reported Hostinger cache ownership/mode issue is outside the repository. Hostinger Connector tools were unavailable in this session, so the server cache was not inspected or modified and a remote rebuild was not performed.
+- The current checked-in Next.js/SWC packages do not reference `SWC_NATIVE_BINDING_CACHE`; do not rely on that environment variable unless Hostinger confirms its support for the build runtime.
