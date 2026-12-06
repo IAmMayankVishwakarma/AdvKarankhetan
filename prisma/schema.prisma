@@ -108,6 +108,8 @@ model Booking {
   amountMinorUnits       Int             @default(0)
   isFreeAppointment      Boolean         @default(false)
   paymentExpiresAt       DateTime?
+  googleCalendarSyncStatus String          @default("PENDING")
+  googleCalendarSyncedAt   DateTime?
   idempotencyKey         String?         @unique
   googleCalendarEventId  String?         @unique
   createdAt              DateTime        @default(now())
@@ -165,6 +167,8 @@ model BusinessSetting {
   defaultCloseTime    String   @default("17:00")
   cancellationHours   Int      @default(24)
   allowReschedule     Boolean  @default(true)
+  googleCalendarAccountEmail          String?
+  googleCalendarRefreshTokenEncrypted String?  @db.VarChar(2048)
   updatedAt           DateTime @updatedAt
 }
 

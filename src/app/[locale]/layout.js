@@ -68,7 +68,7 @@ export default async function LocaleLayout({ children, params }) {
           }}
         />
       </head>
-      <body>
+      <body suppressHydrationWarning={true}>
         <NextIntlClientProvider>
           <div id="site-content">
             <Header />

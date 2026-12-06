@@ -59,10 +59,40 @@ function dateText(value, timeZone = "Asia/Kolkata") {
   }).format(new Date(value));
 }
 
-export default function AdminDashboard() {
+const emptyCalendarConnection = { connected: false, accountEmail: null };
+const calendarCallbackMessages = {
+  connected: { text: "Google Calendar connected successfully.", error: false },
+  wrong_account: {
+    text: "Sign in with the Google account whose email matches GOOGLE_CALENDAR_ID.",
+    error: true,
+  },
+  invalid_state: {
+    text: "Calendar authorization expired or failed its security check. Please try again.",
+    error: true,
+  },
+  authorization_denied: {
+    text: "Google Calendar access was not approved. No changes were made.",
+    error: true,
+  },
+  authorization_failed: {
+    text: "Google Calendar could not be connected. Check the server configuration and try again.",
+    error: true,
+  },
+  session_expired: {
+    text: "Your admin session expired during Calendar authorization. Sign in and try again.",
+    error: true,
+  },
+  unavailable: {
+    text: "Google Calendar authorization is unavailable. Check the server configuration.",
+    error: true,
+  },
+};
+
+export default function AdminDashboard({ calendarResult = "" }) {
   const [services, setServices] = useState([]);
   const [bookings, setBookings] = useState([]);
   const [settings, setSettings] = useState(initialSettings);
+  const [calendar, setCalendar] = useState(emptyCalendarConnection);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
@@ -81,6 +111,7 @@ export default function AdminDashboard() {
     setServices(serviceData.services);
     setBookings(bookingData.bookings);
     setSettings(settingsData.settings);
+    setCalendar(settingsData.calendar ?? emptyCalendarConnection);
   }
 
   useEffect(() => {
@@ -95,6 +126,7 @@ export default function AdminDashboard() {
         setServices(serviceData.services);
         setBookings(bookingData.bookings);
         setSettings(settingsData.settings);
+        setCalendar(settingsData.calendar ?? emptyCalendarConnection);
       })
       .catch((loadError) => {
         if (active) setError(loadError.message);
@@ -164,6 +196,25 @@ export default function AdminDashboard() {
         }),
       });
     }, "Business settings saved.");
+  }
+
+  async function retryCalendarSync() {
+    setBusy(true);
+    setError("");
+    setMessage("");
+    try {
+      const result = await request("/api/admin/calendar/sync", {
+        method: "POST",
+      });
+      setMessage(
+        `Calendar sync finished: ${result.synced} synced, ${result.pending} pending, ${result.failed} failed.`,
+      );
+      await refresh();
+    } catch (syncError) {
+      setError(syncError.message);
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function updateService(service, form) {
@@ -236,6 +287,7 @@ export default function AdminDashboard() {
   const upcoming = bookings.filter((booking) => booking.status === "CONFIRMED" && new Date(booking.startsAt) > new Date()).length;
   const cancelled = bookings.filter((booking) => booking.status === "CANCELLED").length;
   const paid = bookings.filter((booking) => booking.paymentStatus === "PAID").length;
+  const callbackMessage = calendarCallbackMessages[calendarResult];
 
   return (
     <main className={`${styles.page} ${adminStyles.page}`}>
@@ -258,6 +310,14 @@ export default function AdminDashboard() {
             {isSidebarOpen ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
           </button>
         </header>
+        {callbackMessage && (
+          <p
+            className={callbackMessage.error ? styles.error : styles.notice}
+            role={callbackMessage.error ? "alert" : "status"}
+          >
+            {callbackMessage.text}
+          </p>
+        )}
         {error && <p className={styles.error} role="alert">{error}</p>}
         {message && <p className={styles.notice} role="status">{message}</p>}
 
@@ -338,6 +398,35 @@ export default function AdminDashboard() {
 
         <section className={adminStyles.panel} hidden={activeSection !== "settings"}>
           <h2>Business settings</h2>
+          <div className={adminStyles.calendarConnection}>
+            <h3>Google Calendar</h3>
+            <p>
+              {calendar.connected
+                ? `Connected to ${calendar.accountEmail}.`
+                : "Not connected. Connect the organizer calendar once to enable automatic event sync."}
+            </p>
+            <p>
+              Confirmed appointments send an invitation to the customer. They
+              cannot browse or access your calendar.
+            </p>
+            <div className={adminStyles.calendarActions}>
+              <form action="/api/admin/calendar/google/connect" method="get">
+                <button className={adminStyles.calendarButton} type="submit">
+                  {calendar.connected ? "Reconnect Google Calendar" : "Connect Google Calendar"}
+                </button>
+              </form>
+              {calendar.connected && (
+                <button
+                  className={adminStyles.secondary}
+                  disabled={busy}
+                  onClick={retryCalendarSync}
+                  type="button"
+                >
+                  Retry pending sync
+                </button>
+              )}
+            </div>
+          </div>
           <form className={adminStyles.form} onSubmit={saveSettings}>
             <input name="timeZone" type="hidden" defaultValue="Asia/Kolkata" />
             <input name="defaultOpenTime" type="hidden" defaultValue="09:00" />
@@ -387,6 +476,10 @@ export default function AdminDashboard() {
                 <h3>{booking.user.name} — {booking.service.name}</h3>
                 <p>{booking.user.email} · {dateText(booking.startsAt, booking.timeZone)}</p>
                 <p>{booking.status} · {booking.paymentStatus} · {(booking.amountMinorUnits / 100).toLocaleString("en-IN", { style: "currency", currency: booking.payment?.currency ?? "INR" })}</p>
+                {booking.googleCalendarSyncStatus &&
+                  booking.googleCalendarSyncStatus !== "SYNCED" && (
+                    <p>Calendar sync: {booking.googleCalendarSyncStatus}</p>
+                  )}
                 {booking.payment?.providerPaymentId && <p>Transaction: {booking.payment.providerPaymentId}</p>}
                 {["CONFIRMED", "PENDING_PAYMENT"].includes(booking.status) && (
                   <div className={styles.actions}>

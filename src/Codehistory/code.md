@@ -322,3 +322,80 @@ Regenerated Prisma Client from the current PostgreSQL schema after diagnosing st
 **Pending Tasks / Limitations:**
 
 - The unreferenced root `db.js` still uses `SUPABASE_URL` and `SUPABASE_API_KEY`; the application uses Prisma with `SUPABASE_DB_URL`. That legacy file was not changed.
+
+### 2026-12-06 - Automatic Google Calendar Booking Sync
+
+**Summary:**
+Added a one-time admin-only Google Calendar authorization and server-side event synchronization for confirmed appointments. Customers receive invitations to individual private events without access to the organizer's calendar.
+
+**Files Created:**
+- `src/lib/google-oidc.js`
+- `src/lib/google-calendar.js`
+- `src/app/api/admin/calendar/google/connect/route.js`
+- `src/app/api/admin/calendar/google/callback/route.js`
+- `src/app/api/admin/calendar/sync/route.js`
+- `supabase/migrations/20261206200000_google_calendar_sync.sql`
+- `tests/google-calendar.test.mjs`
+
+**Files Modified:**
+- `.env` (ignored local configuration; generated a 32-byte Calendar token encryption key without displaying it)
+- `.env.example`
+- `README.md`
+- `prisma/schema.prisma`
+- `src/Codehistory/code.md`
+- `src/Components/Booking/AdminDashboard.jsx`
+- `src/Components/Booking/AdminDashboard.module.css`
+- `src/Components/Booking/BookingFlow.jsx`
+- `src/app/[locale]/admin/page.jsx`
+- `src/app/api/admin/bookings/[id]/route.js`
+- `src/app/api/admin/settings/route.js`
+- `src/app/api/bookings/[id]/route.js`
+- `src/app/api/bookings/route.js`
+- `src/app/api/payments/verify/route.js`
+- `src/app/api/payments/webhook/route.js`
+- `src/lib/google-oauth.js`
+
+**Files Deleted:**
+- None.
+
+**Functionality Added:**
+- Added an admin-only Google OAuth Authorization Code flow with `openid`, `email`, and Calendar Events scopes, PKCE, state, nonce, verified identity claims, and a separate callback URI derived from the existing configured OAuth origin.
+- Added private event creation after free booking confirmation or verified payment, event updates after rescheduling, event deletion after cancellation, and idempotent retry handling.
+- Added a Business settings control to connect/reconnect the organizer calendar and retry up to 100 pending event syncs.
+- Added customer-facing confirmation messaging for invitation sent versus sync pending.
+
+**Existing Functionality Modified:**
+- Existing Google/password login and custom server-side sessions remain in place. Calendar authorization is a separate admin-only grant; customers do not authorize the app.
+- Existing booking/payment confirmation is preserved when Google Calendar is unavailable; failed synchronization is recorded for retry.
+- Admin settings responses now explicitly omit encrypted credentials. Customer booking responses omit the internal Google Calendar event ID.
+
+**Dependencies:**
+- None added or updated. Reused the existing `openid-client` package.
+
+**Database Changes:**
+- Added optional encrypted refresh-token/account fields to `BusinessSetting`, plus sync status/time fields to `Booking`.
+- Added the additive Supabase migration `supabase/migrations/20261206200000_google_calendar_sync.sql`; it was not applied to a live database.
+- Existing table RLS policies remain unchanged; the refresh token is encrypted with AES-256-GCM before storage.
+
+**API Changes:**
+- Added `GET /api/admin/calendar/google/connect`, `GET /api/admin/calendar/google/callback`, and admin-only `POST /api/admin/calendar/sync`.
+- Booking creation, payment verification/webhooks, rescheduling, and cancellation now attempt the corresponding server-side calendar sync.
+
+**Security:**
+- Calendar OAuth start and callback require an active admin session. Callback validates state, nonce, PKCE, OIDC signature/issuer/audience/expiry, verified email, and a match with `GOOGLE_CALENDAR_ID`.
+- Refresh tokens are encrypted at rest using a server-only 32-byte key. Tokens, authorization codes, and calendar credentials are never sent to client code or logged.
+- Event payloads are private, invitations use `sendUpdates=all`, and the application does not list calendars or share organizer calendar access.
+
+**Testing:**
+- `npm test` - passed (24 tests), including token encryption/tamper detection, verified identity checks, event insert/update/delete, provider failure handling, and cancellation-during-creation race handling.
+- Targeted ESLint on all changed JavaScript files - passed.
+- `npx prisma validate` - passed.
+- `npm run build` - passed.
+- `git diff --check` - passed.
+- `npm run lint` - remains blocked by four existing `react-hooks/set-state-in-effect` errors in `src/Components/Booking/AppointmentCalendar.jsx`; one existing layout warning remains in `src/app/[locale]/layout.js`.
+- Live Google consent/API event creation and Supabase migration application were not performed.
+
+**Pending Tasks / Limitations:**
+- Review and apply the new Supabase migration before deploying this code. Configure the Google Calendar API, consent-screen scope, both callback URIs, and a durable server encryption key in each environment.
+- An admin must complete the one-time authorization using the Google account matching `GOOGLE_CALENDAR_ID`. Google external-app verification may be required; apps left in Testing can have refresh tokens expire after seven days.
+- Google sends an invitation, but whether it immediately appears on a guest's calendar depends on that guest's invitation settings. The integration does not create Google Meet links.

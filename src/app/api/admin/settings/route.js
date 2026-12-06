@@ -11,12 +11,31 @@ import { prisma } from "@/lib/prisma";
 
 export const runtime = "nodejs";
 
+function settingsResponse(settings) {
+  return {
+    settings: {
+      timeZone: settings.timeZone,
+      defaultMaxMeetings: settings.defaultMaxMeetings,
+      defaultOpenTime: settings.defaultOpenTime,
+      defaultCloseTime: settings.defaultCloseTime,
+      cancellationHours: settings.cancellationHours,
+      allowReschedule: settings.allowReschedule,
+    },
+    calendar: {
+      connected: Boolean(settings.googleCalendarRefreshTokenEncrypted),
+      accountEmail: settings.googleCalendarAccountEmail ?? null,
+    },
+  };
+}
+
 export async function GET() {
   const { response } = await authorizeAdmin();
   if (response) return response;
   try {
     const settings = await getBusinessSettings(prisma);
-    return Response.json({ settings }, { headers: { "Cache-Control": "no-store" } });
+    return Response.json(settingsResponse(settings), {
+      headers: { "Cache-Control": "no-store" },
+    });
   } catch (error) {
     console.error("Failed to load business settings:", error);
     return Response.json({ error: "Could not load settings." }, { status: 500 });
@@ -70,7 +89,7 @@ export async function PUT(request) {
       });
       return saved;
     });
-    return Response.json({ settings });
+    return Response.json(settingsResponse(settings));
   } catch (error) {
     console.error("Failed to update business settings:", error);
     return Response.json({ error: "Could not save settings." }, { status: 500 });

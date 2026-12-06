@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { readRawBody } from "@/lib/http";
 import { prisma } from "@/lib/prisma";
+import { syncGoogleCalendarBooking } from "@/lib/google-calendar";
 
 export const runtime = "nodejs";
 const MAX_WEBHOOK_BODY_BYTES = 65_536;
@@ -44,6 +45,7 @@ export async function POST(request) {
   const entity = paymentEntity ?? refundEntity;
   if (!eventType) return Response.json({ error: "Invalid webhook event." }, { status: 400 });
 
+  let calendarBookingId = null;
   try {
     await prisma.$transaction(async (tx) => {
       const exists = await tx.paymentWebhookEvent.findUnique({ where: { eventId } });
@@ -90,11 +92,14 @@ export async function POST(request) {
             where: { id: payment.bookingId, status: "PENDING_PAYMENT" },
             data: { status: "CONFIRMED", paymentStatus: "PAID", paymentExpiresAt: null },
           });
+          calendarBookingId = payment.bookingId;
         } else if (payment.booking.status !== "CONFIRMED") {
           await tx.booking.updateMany({
             where: { id: payment.bookingId, status: "PENDING_PAYMENT" },
             data: { status: "PAYMENT_FAILED", paymentStatus: "PAID", paymentExpiresAt: null },
           });
+        } else {
+          calendarBookingId = payment.bookingId;
         }
       } else if (eventType === "payment.failed") {
         if (
@@ -123,6 +128,13 @@ export async function POST(request) {
         });
       }
     });
+    if (calendarBookingId) {
+      try {
+        await syncGoogleCalendarBooking(prisma, calendarBookingId);
+      } catch {
+        console.error("Confirmed booking Calendar sync could not be completed.");
+      }
+    }
     return Response.json({ received: true });
   } catch (error) {
     if (error?.code === "P2002") return Response.json({ received: true });

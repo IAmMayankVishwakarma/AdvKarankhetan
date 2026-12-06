@@ -1,8 +1,9 @@
 import * as oidc from "openid-client";
-
+import {
+  getGoogleOAuthSettings,
+  getGoogleOidcConfiguration,
+} from "./google-oidc.js";
 const GOOGLE_ISSUER_ID = "https://accounts.google.com";
-const GOOGLE_ISSUER = new URL(GOOGLE_ISSUER_ID);
-const GOOGLE_CALLBACK_PATH = "/api/auth/google/callback";
 const OAUTH_COOKIE_MAX_AGE = 10 * 60;
 
 export const GOOGLE_OAUTH_COOKIES = {
@@ -12,54 +13,8 @@ export const GOOGLE_OAUTH_COOKIES = {
   locale: "google_oauth_locale",
 };
 
-let configurationPromise;
-
-function getOAuthSettings() {
-  const clientId = process.env.GOOGLE_CLIENT_ID;
-  const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
-  const redirectUri = process.env.GOOGLE_REDIRECT_URI;
-
-  if (!clientId || !clientSecret || !redirectUri) {
-    throw new Error("Google OAuth configuration is incomplete.");
-  }
-
-  const callback = new URL(redirectUri);
-  const isLocalDevelopment =
-    process.env.NODE_ENV !== "production" &&
-    ["localhost", "127.0.0.1"].includes(callback.hostname) &&
-    callback.protocol === "http:";
-
-  if (
-    callback.pathname !== GOOGLE_CALLBACK_PATH ||
-    callback.search ||
-    callback.hash ||
-    callback.username ||
-    callback.password ||
-    (callback.protocol !== "https:" && !isLocalDevelopment)
-  ) {
-    throw new Error("Google OAuth callback URL is invalid.");
-  }
-
-  return { clientId, clientSecret, redirectUri: callback.href };
-}
-
-async function getConfiguration() {
-  const { clientId, clientSecret } = getOAuthSettings();
-  if (!configurationPromise) {
-    configurationPromise = oidc.discovery(
-      GOOGLE_ISSUER,
-      clientId,
-      clientSecret,
-    ).catch((error) => {
-      configurationPromise = undefined;
-      throw error;
-    });
-  }
-  return configurationPromise;
-}
-
 export function getGoogleCallbackUrl(search) {
-  const { redirectUri } = getOAuthSettings();
+  const { redirectUri } = getGoogleOAuthSettings();
   const callbackUrl = new URL(redirectUri);
   callbackUrl.search = search;
   return callbackUrl;
@@ -85,8 +40,8 @@ export function isValidOAuthState(queryState, cookieState) {
 }
 
 export async function createGoogleAuthorizationRequest() {
-  const { redirectUri } = getOAuthSettings();
-  const configuration = await getConfiguration();
+  const { redirectUri } = getGoogleOAuthSettings();
+  const configuration = await getGoogleOidcConfiguration();
   const codeVerifier = oidc.randomPKCECodeVerifier();
   const codeChallenge = await oidc.calculatePKCECodeChallenge(codeVerifier);
   const state = oidc.randomState();
@@ -146,7 +101,7 @@ export async function redeemGoogleAuthorizationCode({
   expectedState,
   expectedNonce,
 }) {
-  const configuration = await getConfiguration();
+  const configuration = await getGoogleOidcConfiguration();
   const tokens = await oidc.authorizationCodeGrant(
     configuration,
     callbackUrl,

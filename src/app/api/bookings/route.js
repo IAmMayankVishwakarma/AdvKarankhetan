@@ -15,6 +15,7 @@ import {
 } from "@/lib/booking";
 import { readJsonBody, rejectCrossOriginRequest } from "@/lib/http";
 import { prisma } from "@/lib/prisma";
+import { syncGoogleCalendarBooking } from "@/lib/google-calendar";
 
 export const runtime = "nodejs";
 
@@ -33,6 +34,7 @@ function bookingResult(booking) {
       amountMinorUnits: booking.amountMinorUnits,
       currency: booking.service.currency,
       isFreeAppointment: booking.isFreeAppointment,
+      googleCalendarSyncStatus: booking.googleCalendarSyncStatus,
       service: { name: booking.service.name },
     },
     payment: booking.payment
@@ -81,7 +83,14 @@ export async function GET() {
       select: { freeAppointmentUsedAt: true },
     });
     return Response.json(
-      { bookings, hasFreeAppointment: !account?.freeAppointmentUsedAt },
+      {
+        bookings: bookings.map((booking) => {
+          const safeBooking = { ...booking };
+          delete safeBooking.googleCalendarEventId;
+          return safeBooking;
+        }),
+        hasFreeAppointment: !account?.freeAppointmentUsedAt,
+      },
       { headers: { "Cache-Control": "no-store" } },
     );
   } catch (error) {
@@ -267,7 +276,17 @@ export async function POST(request) {
     });
 
     if (result.isFreeAppointment) {
-      return Response.json(bookingResult(result), { status: 201 });
+      let response = bookingResult(result);
+      try {
+        const syncStatus = await syncGoogleCalendarBooking(prisma, result.id);
+        response = {
+          ...response,
+          booking: { ...response.booking, googleCalendarSyncStatus: syncStatus },
+        };
+      } catch {
+        console.error("Confirmed booking Calendar sync could not be completed.");
+      }
+      return Response.json(response, { status: 201 });
     }
 
     const keyId = process.env.RAZORPAY_KEY_ID;

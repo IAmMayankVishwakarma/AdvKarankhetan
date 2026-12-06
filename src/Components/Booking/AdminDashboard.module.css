@@ -195,6 +195,74 @@
   font-size: 1.5rem;
 }
 
+.calendarConnection {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 16px;
+  border: 1px solid var(--s);
+  border-radius: 12px;
+  background: var(--o);
+}
+
+.calendarConnection h3,
+.calendarConnection p {
+  margin: 0;
+}
+
+.calendarConnection h3 {
+  color: var(--n);
+  font-size: 1.1rem;
+}
+
+.calendarActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.calendarActions form {
+  margin: 0;
+}
+
+.calendarButton {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 13px;
+  border: 1px solid var(--g);
+  border-radius: 8px;
+  background: var(--g);
+  color: var(--n);
+  font: 500 14px "DM Sans", sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.calendarButton:hover {
+  color: var(--n);
+  filter: brightness(0.96);
+}
+
+.calendarActions button {
+  min-height: 42px;
+  padding: 8px 13px;
+  border: 1px solid var(--g);
+  border-radius: 8px;
+  background: var(--g);
+  color: var(--n);
+  font: 500 14px "DM Sans", sans-serif;
+  cursor: pointer;
+}
+
+.calendarActions button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
 .panel p {
   font-size: 14px;
 }

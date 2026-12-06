@@ -14,8 +14,18 @@ import {
 } from "@/lib/booking";
 import { readJsonBody, rejectCrossOriginRequest } from "@/lib/http";
 import { prisma } from "@/lib/prisma";
+import { syncGoogleCalendarBooking } from "@/lib/google-calendar";
 
 export const runtime = "nodejs";
+
+function userBookingResponse(booking, calendarSyncStatus) {
+  const safeBooking = {
+    ...booking,
+    googleCalendarSyncStatus: calendarSyncStatus,
+  };
+  delete safeBooking.googleCalendarEventId;
+  return { booking: safeBooking };
+}
 
 export async function PATCH(request, { params }) {
   const originError = rejectCrossOriginRequest(request);
@@ -64,7 +74,13 @@ export async function PATCH(request, { params }) {
         });
         return changed;
       });
-      return Response.json({ booking: saved });
+      let calendarSyncStatus = saved.googleCalendarSyncStatus;
+      try {
+        calendarSyncStatus = await syncGoogleCalendarBooking(prisma, saved.id);
+      } catch {
+        console.error("Cancelled booking Calendar sync could not be completed.");
+      }
+      return Response.json(userBookingResponse(saved, calendarSyncStatus));
     }
 
     if (!settings.allowReschedule) {
@@ -167,7 +183,15 @@ export async function PATCH(request, { params }) {
       });
       return changed;
     });
-    return Response.json({ booking: saved });
+    let calendarSyncStatus = saved.googleCalendarSyncStatus;
+    if (saved.status === "CONFIRMED") {
+      try {
+        calendarSyncStatus = await syncGoogleCalendarBooking(prisma, saved.id);
+      } catch {
+        console.error("Rescheduled booking Calendar sync could not be completed.");
+      }
+    }
+    return Response.json(userBookingResponse(saved, calendarSyncStatus));
   } catch (error) {
     if (error?.status) return Response.json({ error: error.message }, { status: error.status });
     if (error?.code === "P2025") return Response.json({ error: "Appointment changed concurrently." }, { status: 409 });

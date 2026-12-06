@@ -97,10 +97,11 @@ date to adjust its limit, close it, or add/update a holiday without entering a
 date manually. Apply pending Supabase migrations with `npx supabase db push`
 before deploying scheduling changes.
 
-The admin calendar currently shows appointments created on this site. Google
-Calendar event sync is not connected yet. A server-side API key can read only a
-public calendar; private calendar access requires a separate read-only OAuth
-authorization. Do not expose calendar credentials in browser code.
+The admin appointment calendar shows bookings created on this site. Google
+Calendar synchronization is available after the admin completes a one-time
+Calendar connection described below. Keep all Calendar credentials on the
+server; customers receive event invitations, not access to the organizer's
+calendar.
 
 ## Google sign-in
 
@@ -127,6 +128,69 @@ email is rejected until a secure account-linking workflow is explicitly added.
 Apply the additive Supabase migration with the existing reviewed
 `npx supabase db push` procedure before deploying the OAuth code. Do not apply
 the historical Prisma SQLite/MySQL migrations.
+
+## Google Calendar booking synchronization
+
+The admin connects the organizer calendar once; customers do not authorize the
+site or receive access to the organizer's calendar. After connection, confirmed
+free bookings and successfully paid bookings create a private event and send an
+invitation to the customer's booking email. Rescheduling updates the event and
+cancellation deletes it. A failed provider sync does not undo a confirmed
+booking; the admin can retry pending synchronization from Business settings.
+
+1. In Google Cloud Console, enable the **Google Calendar API** for the OAuth
+   project used for sign-in and add
+   `https://www.googleapis.com/auth/calendar.events` under the OAuth consent
+   screen's Data Access scopes. Publish the consent screen and complete Google's
+   verification if required for the chosen app audience; refresh tokens for
+   external apps left in Testing can expire after seven days.
+2. Keep the existing login callback registered and add the Calendar callback as
+   an authorized redirect URI:
+
+   ```text
+   http://localhost:3000/api/admin/calendar/google/callback
+   https://your-domain.example/api/admin/calendar/google/callback
+   ```
+
+   `GOOGLE_REDIRECT_URI` remains the login callback and must not be changed to
+   the Calendar callback.
+3. Configure these server-only variables. `GOOGLE_CALENDAR_ID` should be the
+   primary calendar email of the Google account that will authorize access.
+
+   ```env
+   GOOGLE_CALENDAR_ID="owner@example.com"
+   GOOGLE_CALENDAR_TOKEN_ENCRYPTION_KEY=""
+   ```
+
+   Generate a separate 32-byte encryption key locally with
+   `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64'))"`.
+   Store the result only in the server environment and back it up securely.
+   Never paste it into source control, browser code, logs, or chat. The app
+   encrypts the OAuth refresh token using AES-256-GCM before storing it in
+   `BusinessSetting`. All app instances using the same database must use the
+   same encryption key; losing or changing it requires reconnecting the
+   organizer calendar.
+4. Review and apply the additive Supabase migration before deploying:
+
+   ```text
+   supabase/migrations/20261206200000_google_calendar_sync.sql
+   ```
+
+   Use the existing reviewed `npx supabase db push` procedure. Do not apply
+   historical Prisma SQLite/MySQL migrations.
+5. Sign in as an admin, open `/en/admin`, choose **Business settings**, and
+   select **Connect Google Calendar**. Authorize the same account as
+   `GOOGLE_CALENDAR_ID`. The consent is one-time; the app stores the refresh
+   token encrypted server-side and uses it to sync future bookings without
+   per-booking approval.
+
+The OAuth flow uses state, nonce, PKCE, verified Google identity claims, and
+the existing admin session. It requests the Calendar events scope only for this
+admin connection. Events are private, the site does not list calendars or share
+calendar access, and attendee invitations are sent with Google Calendar
+`sendUpdates=all`. Whether an invitation immediately appears on a guest's
+calendar can also depend on that guest's Google Calendar invitation settings.
+No Google Meet conference link is created.
 
 ## Razorpay
 

@@ -45,7 +45,7 @@ async function openRazorpay(payment, booking, onVerified, onError) {
           });
           const data = await response.json();
           if (!response.ok) throw new Error(data.error || "Payment verification failed.");
-          finish(onVerified);
+          finish(onVerified, data);
         } catch (error) {
           finish(onError, error.message);
         }
@@ -123,13 +123,22 @@ export default function BookingFlow() {
       }
 
       if (data.booking.isFreeAppointment) {
-        setNotice("Your first appointment is confirmed and free.");
+        setNotice(
+          data.booking.googleCalendarSyncStatus === "SYNCED"
+            ? "Your first appointment is confirmed and free. A calendar invitation was sent to your email."
+            : "Your first appointment is confirmed and free. The calendar invitation is pending.",
+        );
       } else if (data.payment?.orderId && data.payment?.keyId) {
         setNotice("Complete payment in the secure Razorpay window to confirm your appointment.");
         await openRazorpay(
           data.payment,
           data.booking,
-          () => setNotice("Payment verified. Your appointment is confirmed."),
+          (verification) =>
+            setNotice(
+              verification.calendarSyncStatus === "SYNCED"
+                ? "Payment verified. Your appointment is confirmed. A calendar invitation was sent to your email."
+                : "Payment verified. Your appointment is confirmed. The calendar invitation is pending.",
+            ),
           (message) => setError(message),
         );
       } else {

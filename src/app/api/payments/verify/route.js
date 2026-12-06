@@ -2,6 +2,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { getSessionUser } from "@/lib/auth";
 import { readJsonBody, rejectCrossOriginRequest } from "@/lib/http";
 import { prisma } from "@/lib/prisma";
+import { syncGoogleCalendarBooking } from "@/lib/google-calendar";
 
 export const runtime = "nodejs";
 
@@ -79,7 +80,7 @@ export async function POST(request) {
         include: { booking: true },
       });
       if (current.status === "PAID" && current.booking.status === "CONFIRMED") {
-        return { confirmed: true };
+        return { confirmed: true, bookingId: current.booking.id };
       }
       if (
         current.booking.status === "PENDING_PAYMENT" &&
@@ -111,7 +112,7 @@ export async function POST(request) {
         where: { id: current.booking.id, status: "PENDING_PAYMENT" },
         data: { status: "CONFIRMED", paymentStatus: "PAID", paymentExpiresAt: null },
       });
-      return { confirmed: true };
+      return { confirmed: true, bookingId: current.booking.id };
     });
     if (!result.confirmed) {
       return Response.json(
@@ -119,7 +120,16 @@ export async function POST(request) {
         { status: 409 },
       );
     }
-    return Response.json({ status: "confirmed" });
+    let calendarSyncStatus = "PENDING";
+    try {
+      calendarSyncStatus = await syncGoogleCalendarBooking(
+        prisma,
+        result.bookingId,
+      );
+    } catch {
+      console.error("Confirmed booking Calendar sync could not be completed.");
+    }
+    return Response.json({ status: "confirmed", calendarSyncStatus });
   } catch (error) {
     console.error("Failed to verify Razorpay payment:", error);
     return Response.json({ error: "Could not verify payment." }, { status: 500 });
