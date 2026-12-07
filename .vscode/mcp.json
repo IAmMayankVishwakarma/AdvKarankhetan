@@ -1,0 +1,19 @@
+{
+  "servers": {
+    "hostinger": {
+      "type": "stdio",
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "C:\\Users\\ADMIN\\.hostinger\\mcp\\launch.mjs"
+      ]
+    },
+    "hostinger-ecommerce": {
+      "type": "stdio",
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "C:\\Users\\ADMIN\\.hostinger\\mcp\\launch.mjs",
+        "hostinger-ecommerce-mcp"
+      ]
+    }
+  }
+}

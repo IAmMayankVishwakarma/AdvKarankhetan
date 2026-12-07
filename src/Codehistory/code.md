@@ -443,3 +443,42 @@ Corrected the Next.js version mismatch between `package.json` and the existing l
 **Pending Tasks / Limitations:**
 - The reported Hostinger cache ownership/mode issue is outside the repository. Hostinger Connector tools were unavailable in this session, so the server cache was not inspected or modified and a remote rebuild was not performed.
 - The current checked-in Next.js/SWC packages do not reference `SWC_NATIVE_BINDING_CACHE`; do not rely on that environment variable unless Hostinger confirms its support for the build runtime.
+
+### 2026-12-07 - Register Hostinger MCP in VS Code
+
+**Summary:**
+Added workspace-level Hostinger MCP server registrations for the official launcher. VS Code has not loaded the new servers in the current agent session yet.
+
+**Files Created:**
+- `.vscode/mcp.json`
+
+**Files Modified:**
+- `src/Codehistory/code.md`
+
+**Files Deleted:**
+- None.
+
+**Functionality Added:**
+- Registered the Hostinger hosting and ecommerce MCP servers in the VS Code workspace configuration.
+
+**Existing Functionality Modified:**
+- None.
+
+**Dependencies:**
+- None.
+
+**Database Changes:**
+- None.
+
+**API Changes:**
+- None.
+
+**Security:**
+- No credentials or secrets were added to the repository. The server definitions use the official Hostinger launcher and the existing cached OAuth session.
+
+**Testing:**
+- Parsed `.vscode/mcp.json` and confirmed both server definitions are present.
+- Hostinger tools were not available to the current agent session, so no account/site state could be queried.
+
+**Pending Tasks / Limitations:**
+- Reload the VS Code window and resume the same prompt so the MCP tools load; then verify the Hostinger account and check the exact domain state.
