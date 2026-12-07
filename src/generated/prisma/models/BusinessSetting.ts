@@ -44,6 +44,8 @@ export type BusinessSettingMinAggregateOutputType = {
   defaultCloseTime: string | null
   cancellationHours: number | null
   allowReschedule: boolean | null
+  googleCalendarAccountEmail: string | null
+  googleCalendarRefreshTokenEncrypted: string | null
   updatedAt: Date | null
 }
 
@@ -55,6 +57,8 @@ export type BusinessSettingMaxAggregateOutputType = {
   defaultCloseTime: string | null
   cancellationHours: number | null
   allowReschedule: boolean | null
+  googleCalendarAccountEmail: string | null
+  googleCalendarRefreshTokenEncrypted: string | null
   updatedAt: Date | null
 }
 
@@ -66,6 +70,8 @@ export type BusinessSettingCountAggregateOutputType = {
   defaultCloseTime: number
   cancellationHours: number
   allowReschedule: number
+  googleCalendarAccountEmail: number
+  googleCalendarRefreshTokenEncrypted: number
   updatedAt: number
   _all: number
 }
@@ -89,6 +95,8 @@ export type BusinessSettingMinAggregateInputType = {
   defaultCloseTime?: true
   cancellationHours?: true
   allowReschedule?: true
+  googleCalendarAccountEmail?: true
+  googleCalendarRefreshTokenEncrypted?: true
   updatedAt?: true
 }
 
@@ -100,6 +108,8 @@ export type BusinessSettingMaxAggregateInputType = {
   defaultCloseTime?: true
   cancellationHours?: true
   allowReschedule?: true
+  googleCalendarAccountEmail?: true
+  googleCalendarRefreshTokenEncrypted?: true
   updatedAt?: true
 }
 
@@ -111,6 +121,8 @@ export type BusinessSettingCountAggregateInputType = {
   defaultCloseTime?: true
   cancellationHours?: true
   allowReschedule?: true
+  googleCalendarAccountEmail?: true
+  googleCalendarRefreshTokenEncrypted?: true
   updatedAt?: true
   _all?: true
 }
@@ -209,6 +221,8 @@ export type BusinessSettingGroupByOutputType = {
   defaultCloseTime: string
   cancellationHours: number
   allowReschedule: boolean
+  googleCalendarAccountEmail: string | null
+  googleCalendarRefreshTokenEncrypted: string | null
   updatedAt: Date
   _count: BusinessSettingCountAggregateOutputType | null
   _avg: BusinessSettingAvgAggregateOutputType | null
@@ -243,6 +257,8 @@ export type BusinessSettingWhereInput = {
   defaultCloseTime?: Prisma.StringFilter<"BusinessSetting"> | string
   cancellationHours?: Prisma.IntFilter<"BusinessSetting"> | number
   allowReschedule?: Prisma.BoolFilter<"BusinessSetting"> | boolean
+  googleCalendarAccountEmail?: Prisma.StringNullableFilter<"BusinessSetting"> | string | null
+  googleCalendarRefreshTokenEncrypted?: Prisma.StringNullableFilter<"BusinessSetting"> | string | null
   updatedAt?: Prisma.DateTimeFilter<"BusinessSetting"> | Date | string
 }
 
@@ -254,6 +270,8 @@ export type BusinessSettingOrderByWithRelationInput = {
   defaultCloseTime?: Prisma.SortOrder
   cancellationHours?: Prisma.SortOrder
   allowReschedule?: Prisma.SortOrder
+  googleCalendarAccountEmail?: Prisma.SortOrderInput | Prisma.SortOrder
+  googleCalendarRefreshTokenEncrypted?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -268,6 +286,8 @@ export type BusinessSettingWhereUniqueInput = Prisma.AtLeast<{
   defaultCloseTime?: Prisma.StringFilter<"BusinessSetting"> | string
   cancellationHours?: Prisma.IntFilter<"BusinessSetting"> | number
   allowReschedule?: Prisma.BoolFilter<"BusinessSetting"> | boolean
+  googleCalendarAccountEmail?: Prisma.StringNullableFilter<"BusinessSetting"> | string | null
+  googleCalendarRefreshTokenEncrypted?: Prisma.StringNullableFilter<"BusinessSetting"> | string | null
   updatedAt?: Prisma.DateTimeFilter<"BusinessSetting"> | Date | string
 }, "id">
 
@@ -279,6 +299,8 @@ export type BusinessSettingOrderByWithAggregationInput = {
   defaultCloseTime?: Prisma.SortOrder
   cancellationHours?: Prisma.SortOrder
   allowReschedule?: Prisma.SortOrder
+  googleCalendarAccountEmail?: Prisma.SortOrderInput | Prisma.SortOrder
+  googleCalendarRefreshTokenEncrypted?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.BusinessSettingCountOrderByAggregateInput
   _avg?: Prisma.BusinessSettingAvgOrderByAggregateInput
@@ -298,6 +320,8 @@ export type BusinessSettingScalarWhereWithAggregatesInput = {
   defaultCloseTime?: Prisma.StringWithAggregatesFilter<"BusinessSetting"> | string
   cancellationHours?: Prisma.IntWithAggregatesFilter<"BusinessSetting"> | number
   allowReschedule?: Prisma.BoolWithAggregatesFilter<"BusinessSetting"> | boolean
+  googleCalendarAccountEmail?: Prisma.StringNullableWithAggregatesFilter<"BusinessSetting"> | string | null
+  googleCalendarRefreshTokenEncrypted?: Prisma.StringNullableWithAggregatesFilter<"BusinessSetting"> | string | null
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"BusinessSetting"> | Date | string
 }
 
@@ -309,6 +333,8 @@ export type BusinessSettingCreateInput = {
   defaultCloseTime?: string
   cancellationHours?: number
   allowReschedule?: boolean
+  googleCalendarAccountEmail?: string | null
+  googleCalendarRefreshTokenEncrypted?: string | null
   updatedAt?: Date | string
 }
 
@@ -320,6 +346,8 @@ export type BusinessSettingUncheckedCreateInput = {
   defaultCloseTime?: string
   cancellationHours?: number
   allowReschedule?: boolean
+  googleCalendarAccountEmail?: string | null
+  googleCalendarRefreshTokenEncrypted?: string | null
   updatedAt?: Date | string
 }
 
@@ -331,6 +359,8 @@ export type BusinessSettingUpdateInput = {
   defaultCloseTime?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationHours?: Prisma.IntFieldUpdateOperationsInput | number
   allowReschedule?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleCalendarAccountEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleCalendarRefreshTokenEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -342,6 +372,8 @@ export type BusinessSettingUncheckedUpdateInput = {
   defaultCloseTime?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationHours?: Prisma.IntFieldUpdateOperationsInput | number
   allowReschedule?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleCalendarAccountEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleCalendarRefreshTokenEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -353,6 +385,8 @@ export type BusinessSettingCreateManyInput = {
   defaultCloseTime?: string
   cancellationHours?: number
   allowReschedule?: boolean
+  googleCalendarAccountEmail?: string | null
+  googleCalendarRefreshTokenEncrypted?: string | null
   updatedAt?: Date | string
 }
 
@@ -364,6 +398,8 @@ export type BusinessSettingUpdateManyMutationInput = {
   defaultCloseTime?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationHours?: Prisma.IntFieldUpdateOperationsInput | number
   allowReschedule?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleCalendarAccountEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleCalendarRefreshTokenEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -375,6 +411,8 @@ export type BusinessSettingUncheckedUpdateManyInput = {
   defaultCloseTime?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationHours?: Prisma.IntFieldUpdateOperationsInput | number
   allowReschedule?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleCalendarAccountEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleCalendarRefreshTokenEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -386,6 +424,8 @@ export type BusinessSettingCountOrderByAggregateInput = {
   defaultCloseTime?: Prisma.SortOrder
   cancellationHours?: Prisma.SortOrder
   allowReschedule?: Prisma.SortOrder
+  googleCalendarAccountEmail?: Prisma.SortOrder
+  googleCalendarRefreshTokenEncrypted?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -402,6 +442,8 @@ export type BusinessSettingMaxOrderByAggregateInput = {
   defaultCloseTime?: Prisma.SortOrder
   cancellationHours?: Prisma.SortOrder
   allowReschedule?: Prisma.SortOrder
+  googleCalendarAccountEmail?: Prisma.SortOrder
+  googleCalendarRefreshTokenEncrypted?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -413,6 +455,8 @@ export type BusinessSettingMinOrderByAggregateInput = {
   defaultCloseTime?: Prisma.SortOrder
   cancellationHours?: Prisma.SortOrder
   allowReschedule?: Prisma.SortOrder
+  googleCalendarAccountEmail?: Prisma.SortOrder
+  googleCalendarRefreshTokenEncrypted?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -431,6 +475,8 @@ export type BusinessSettingSelect<ExtArgs extends runtime.Types.Extensions.Inter
   defaultCloseTime?: boolean
   cancellationHours?: boolean
   allowReschedule?: boolean
+  googleCalendarAccountEmail?: boolean
+  googleCalendarRefreshTokenEncrypted?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["businessSetting"]>
 
@@ -442,6 +488,8 @@ export type BusinessSettingSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   defaultCloseTime?: boolean
   cancellationHours?: boolean
   allowReschedule?: boolean
+  googleCalendarAccountEmail?: boolean
+  googleCalendarRefreshTokenEncrypted?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["businessSetting"]>
 
@@ -453,6 +501,8 @@ export type BusinessSettingSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   defaultCloseTime?: boolean
   cancellationHours?: boolean
   allowReschedule?: boolean
+  googleCalendarAccountEmail?: boolean
+  googleCalendarRefreshTokenEncrypted?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["businessSetting"]>
 
@@ -464,10 +514,12 @@ export type BusinessSettingSelectScalar = {
   defaultCloseTime?: boolean
   cancellationHours?: boolean
   allowReschedule?: boolean
+  googleCalendarAccountEmail?: boolean
+  googleCalendarRefreshTokenEncrypted?: boolean
   updatedAt?: boolean
 }
 
-export type BusinessSettingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "timeZone" | "defaultMaxMeetings" | "defaultOpenTime" | "defaultCloseTime" | "cancellationHours" | "allowReschedule" | "updatedAt", ExtArgs["result"]["businessSetting"]>
+export type BusinessSettingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "timeZone" | "defaultMaxMeetings" | "defaultOpenTime" | "defaultCloseTime" | "cancellationHours" | "allowReschedule" | "googleCalendarAccountEmail" | "googleCalendarRefreshTokenEncrypted" | "updatedAt", ExtArgs["result"]["businessSetting"]>
 
 export type $BusinessSettingPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "BusinessSetting"
@@ -480,6 +532,8 @@ export type $BusinessSettingPayload<ExtArgs extends runtime.Types.Extensions.Int
     defaultCloseTime: string
     cancellationHours: number
     allowReschedule: boolean
+    googleCalendarAccountEmail: string | null
+    googleCalendarRefreshTokenEncrypted: string | null
     updatedAt: Date
   }, ExtArgs["result"]["businessSetting"]>
   composites: {}
@@ -911,6 +965,8 @@ export interface BusinessSettingFieldRefs {
   readonly defaultCloseTime: Prisma.FieldRef<"BusinessSetting", 'String'>
   readonly cancellationHours: Prisma.FieldRef<"BusinessSetting", 'Int'>
   readonly allowReschedule: Prisma.FieldRef<"BusinessSetting", 'Boolean'>
+  readonly googleCalendarAccountEmail: Prisma.FieldRef<"BusinessSetting", 'String'>
+  readonly googleCalendarRefreshTokenEncrypted: Prisma.FieldRef<"BusinessSetting", 'String'>
   readonly updatedAt: Prisma.FieldRef<"BusinessSetting", 'DateTime'>
 }
     

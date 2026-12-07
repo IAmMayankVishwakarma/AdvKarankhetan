@@ -46,6 +46,8 @@ export type BookingMinAggregateOutputType = {
   amountMinorUnits: number | null
   isFreeAppointment: boolean | null
   paymentExpiresAt: Date | null
+  googleCalendarSyncStatus: string | null
+  googleCalendarSyncedAt: Date | null
   idempotencyKey: string | null
   googleCalendarEventId: string | null
   createdAt: Date | null
@@ -64,6 +66,8 @@ export type BookingMaxAggregateOutputType = {
   amountMinorUnits: number | null
   isFreeAppointment: boolean | null
   paymentExpiresAt: Date | null
+  googleCalendarSyncStatus: string | null
+  googleCalendarSyncedAt: Date | null
   idempotencyKey: string | null
   googleCalendarEventId: string | null
   createdAt: Date | null
@@ -82,6 +86,8 @@ export type BookingCountAggregateOutputType = {
   amountMinorUnits: number
   isFreeAppointment: number
   paymentExpiresAt: number
+  googleCalendarSyncStatus: number
+  googleCalendarSyncedAt: number
   idempotencyKey: number
   googleCalendarEventId: number
   createdAt: number
@@ -110,6 +116,8 @@ export type BookingMinAggregateInputType = {
   amountMinorUnits?: true
   isFreeAppointment?: true
   paymentExpiresAt?: true
+  googleCalendarSyncStatus?: true
+  googleCalendarSyncedAt?: true
   idempotencyKey?: true
   googleCalendarEventId?: true
   createdAt?: true
@@ -128,6 +136,8 @@ export type BookingMaxAggregateInputType = {
   amountMinorUnits?: true
   isFreeAppointment?: true
   paymentExpiresAt?: true
+  googleCalendarSyncStatus?: true
+  googleCalendarSyncedAt?: true
   idempotencyKey?: true
   googleCalendarEventId?: true
   createdAt?: true
@@ -146,6 +156,8 @@ export type BookingCountAggregateInputType = {
   amountMinorUnits?: true
   isFreeAppointment?: true
   paymentExpiresAt?: true
+  googleCalendarSyncStatus?: true
+  googleCalendarSyncedAt?: true
   idempotencyKey?: true
   googleCalendarEventId?: true
   createdAt?: true
@@ -251,6 +263,8 @@ export type BookingGroupByOutputType = {
   amountMinorUnits: number
   isFreeAppointment: boolean
   paymentExpiresAt: Date | null
+  googleCalendarSyncStatus: string
+  googleCalendarSyncedAt: Date | null
   idempotencyKey: string | null
   googleCalendarEventId: string | null
   createdAt: Date
@@ -292,6 +306,8 @@ export type BookingWhereInput = {
   amountMinorUnits?: Prisma.IntFilter<"Booking"> | number
   isFreeAppointment?: Prisma.BoolFilter<"Booking"> | boolean
   paymentExpiresAt?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
+  googleCalendarSyncStatus?: Prisma.StringFilter<"Booking"> | string
+  googleCalendarSyncedAt?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
   idempotencyKey?: Prisma.StringNullableFilter<"Booking"> | string | null
   googleCalendarEventId?: Prisma.StringNullableFilter<"Booking"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
@@ -314,6 +330,8 @@ export type BookingOrderByWithRelationInput = {
   amountMinorUnits?: Prisma.SortOrder
   isFreeAppointment?: Prisma.SortOrder
   paymentExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  googleCalendarSyncStatus?: Prisma.SortOrder
+  googleCalendarSyncedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrderInput | Prisma.SortOrder
   googleCalendarEventId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -341,6 +359,8 @@ export type BookingWhereUniqueInput = Prisma.AtLeast<{
   amountMinorUnits?: Prisma.IntFilter<"Booking"> | number
   isFreeAppointment?: Prisma.BoolFilter<"Booking"> | boolean
   paymentExpiresAt?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
+  googleCalendarSyncStatus?: Prisma.StringFilter<"Booking"> | string
+  googleCalendarSyncedAt?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -361,6 +381,8 @@ export type BookingOrderByWithAggregationInput = {
   amountMinorUnits?: Prisma.SortOrder
   isFreeAppointment?: Prisma.SortOrder
   paymentExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  googleCalendarSyncStatus?: Prisma.SortOrder
+  googleCalendarSyncedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrderInput | Prisma.SortOrder
   googleCalendarEventId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -387,6 +409,8 @@ export type BookingScalarWhereWithAggregatesInput = {
   amountMinorUnits?: Prisma.IntWithAggregatesFilter<"Booking"> | number
   isFreeAppointment?: Prisma.BoolWithAggregatesFilter<"Booking"> | boolean
   paymentExpiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Booking"> | Date | string | null
+  googleCalendarSyncStatus?: Prisma.StringWithAggregatesFilter<"Booking"> | string
+  googleCalendarSyncedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Booking"> | Date | string | null
   idempotencyKey?: Prisma.StringNullableWithAggregatesFilter<"Booking"> | string | null
   googleCalendarEventId?: Prisma.StringNullableWithAggregatesFilter<"Booking"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Booking"> | Date | string
@@ -403,6 +427,8 @@ export type BookingCreateInput = {
   amountMinorUnits?: number
   isFreeAppointment?: boolean
   paymentExpiresAt?: Date | string | null
+  googleCalendarSyncStatus?: string
+  googleCalendarSyncedAt?: Date | string | null
   idempotencyKey?: string | null
   googleCalendarEventId?: string | null
   createdAt?: Date | string
@@ -425,6 +451,8 @@ export type BookingUncheckedCreateInput = {
   amountMinorUnits?: number
   isFreeAppointment?: boolean
   paymentExpiresAt?: Date | string | null
+  googleCalendarSyncStatus?: string
+  googleCalendarSyncedAt?: Date | string | null
   idempotencyKey?: string | null
   googleCalendarEventId?: string | null
   createdAt?: Date | string
@@ -443,6 +471,8 @@ export type BookingUpdateInput = {
   amountMinorUnits?: Prisma.IntFieldUpdateOperationsInput | number
   isFreeAppointment?: Prisma.BoolFieldUpdateOperationsInput | boolean
   paymentExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleCalendarSyncStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  googleCalendarSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleCalendarEventId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -465,6 +495,8 @@ export type BookingUncheckedUpdateInput = {
   amountMinorUnits?: Prisma.IntFieldUpdateOperationsInput | number
   isFreeAppointment?: Prisma.BoolFieldUpdateOperationsInput | boolean
   paymentExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleCalendarSyncStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  googleCalendarSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleCalendarEventId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -485,6 +517,8 @@ export type BookingCreateManyInput = {
   amountMinorUnits?: number
   isFreeAppointment?: boolean
   paymentExpiresAt?: Date | string | null
+  googleCalendarSyncStatus?: string
+  googleCalendarSyncedAt?: Date | string | null
   idempotencyKey?: string | null
   googleCalendarEventId?: string | null
   createdAt?: Date | string
@@ -501,6 +535,8 @@ export type BookingUpdateManyMutationInput = {
   amountMinorUnits?: Prisma.IntFieldUpdateOperationsInput | number
   isFreeAppointment?: Prisma.BoolFieldUpdateOperationsInput | boolean
   paymentExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleCalendarSyncStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  googleCalendarSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleCalendarEventId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -519,6 +555,8 @@ export type BookingUncheckedUpdateManyInput = {
   amountMinorUnits?: Prisma.IntFieldUpdateOperationsInput | number
   isFreeAppointment?: Prisma.BoolFieldUpdateOperationsInput | boolean
   paymentExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleCalendarSyncStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  googleCalendarSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleCalendarEventId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -547,6 +585,8 @@ export type BookingCountOrderByAggregateInput = {
   amountMinorUnits?: Prisma.SortOrder
   isFreeAppointment?: Prisma.SortOrder
   paymentExpiresAt?: Prisma.SortOrder
+  googleCalendarSyncStatus?: Prisma.SortOrder
+  googleCalendarSyncedAt?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
   googleCalendarEventId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -569,6 +609,8 @@ export type BookingMaxOrderByAggregateInput = {
   amountMinorUnits?: Prisma.SortOrder
   isFreeAppointment?: Prisma.SortOrder
   paymentExpiresAt?: Prisma.SortOrder
+  googleCalendarSyncStatus?: Prisma.SortOrder
+  googleCalendarSyncedAt?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
   googleCalendarEventId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -587,6 +629,8 @@ export type BookingMinOrderByAggregateInput = {
   amountMinorUnits?: Prisma.SortOrder
   isFreeAppointment?: Prisma.SortOrder
   paymentExpiresAt?: Prisma.SortOrder
+  googleCalendarSyncStatus?: Prisma.SortOrder
+  googleCalendarSyncedAt?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
   googleCalendarEventId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -724,6 +768,8 @@ export type BookingCreateWithoutUserInput = {
   amountMinorUnits?: number
   isFreeAppointment?: boolean
   paymentExpiresAt?: Date | string | null
+  googleCalendarSyncStatus?: string
+  googleCalendarSyncedAt?: Date | string | null
   idempotencyKey?: string | null
   googleCalendarEventId?: string | null
   createdAt?: Date | string
@@ -744,6 +790,8 @@ export type BookingUncheckedCreateWithoutUserInput = {
   amountMinorUnits?: number
   isFreeAppointment?: boolean
   paymentExpiresAt?: Date | string | null
+  googleCalendarSyncStatus?: string
+  googleCalendarSyncedAt?: Date | string | null
   idempotencyKey?: string | null
   googleCalendarEventId?: string | null
   createdAt?: Date | string
@@ -793,6 +841,8 @@ export type BookingScalarWhereInput = {
   amountMinorUnits?: Prisma.IntFilter<"Booking"> | number
   isFreeAppointment?: Prisma.BoolFilter<"Booking"> | boolean
   paymentExpiresAt?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
+  googleCalendarSyncStatus?: Prisma.StringFilter<"Booking"> | string
+  googleCalendarSyncedAt?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
   idempotencyKey?: Prisma.StringNullableFilter<"Booking"> | string | null
   googleCalendarEventId?: Prisma.StringNullableFilter<"Booking"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
@@ -809,6 +859,8 @@ export type BookingCreateWithoutServiceInput = {
   amountMinorUnits?: number
   isFreeAppointment?: boolean
   paymentExpiresAt?: Date | string | null
+  googleCalendarSyncStatus?: string
+  googleCalendarSyncedAt?: Date | string | null
   idempotencyKey?: string | null
   googleCalendarEventId?: string | null
   createdAt?: Date | string
@@ -829,6 +881,8 @@ export type BookingUncheckedCreateWithoutServiceInput = {
   amountMinorUnits?: number
   isFreeAppointment?: boolean
   paymentExpiresAt?: Date | string | null
+  googleCalendarSyncStatus?: string
+  googleCalendarSyncedAt?: Date | string | null
   idempotencyKey?: string | null
   googleCalendarEventId?: string | null
   createdAt?: Date | string
@@ -873,6 +927,8 @@ export type BookingCreateWithoutPaymentInput = {
   amountMinorUnits?: number
   isFreeAppointment?: boolean
   paymentExpiresAt?: Date | string | null
+  googleCalendarSyncStatus?: string
+  googleCalendarSyncedAt?: Date | string | null
   idempotencyKey?: string | null
   googleCalendarEventId?: string | null
   createdAt?: Date | string
@@ -894,6 +950,8 @@ export type BookingUncheckedCreateWithoutPaymentInput = {
   amountMinorUnits?: number
   isFreeAppointment?: boolean
   paymentExpiresAt?: Date | string | null
+  googleCalendarSyncStatus?: string
+  googleCalendarSyncedAt?: Date | string | null
   idempotencyKey?: string | null
   googleCalendarEventId?: string | null
   createdAt?: Date | string
@@ -927,6 +985,8 @@ export type BookingUpdateWithoutPaymentInput = {
   amountMinorUnits?: Prisma.IntFieldUpdateOperationsInput | number
   isFreeAppointment?: Prisma.BoolFieldUpdateOperationsInput | boolean
   paymentExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleCalendarSyncStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  googleCalendarSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleCalendarEventId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -948,6 +1008,8 @@ export type BookingUncheckedUpdateWithoutPaymentInput = {
   amountMinorUnits?: Prisma.IntFieldUpdateOperationsInput | number
   isFreeAppointment?: Prisma.BoolFieldUpdateOperationsInput | boolean
   paymentExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleCalendarSyncStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  googleCalendarSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleCalendarEventId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -965,6 +1027,8 @@ export type BookingCreateWithoutChangesInput = {
   amountMinorUnits?: number
   isFreeAppointment?: boolean
   paymentExpiresAt?: Date | string | null
+  googleCalendarSyncStatus?: string
+  googleCalendarSyncedAt?: Date | string | null
   idempotencyKey?: string | null
   googleCalendarEventId?: string | null
   createdAt?: Date | string
@@ -986,6 +1050,8 @@ export type BookingUncheckedCreateWithoutChangesInput = {
   amountMinorUnits?: number
   isFreeAppointment?: boolean
   paymentExpiresAt?: Date | string | null
+  googleCalendarSyncStatus?: string
+  googleCalendarSyncedAt?: Date | string | null
   idempotencyKey?: string | null
   googleCalendarEventId?: string | null
   createdAt?: Date | string
@@ -1019,6 +1085,8 @@ export type BookingUpdateWithoutChangesInput = {
   amountMinorUnits?: Prisma.IntFieldUpdateOperationsInput | number
   isFreeAppointment?: Prisma.BoolFieldUpdateOperationsInput | boolean
   paymentExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleCalendarSyncStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  googleCalendarSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleCalendarEventId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1040,6 +1108,8 @@ export type BookingUncheckedUpdateWithoutChangesInput = {
   amountMinorUnits?: Prisma.IntFieldUpdateOperationsInput | number
   isFreeAppointment?: Prisma.BoolFieldUpdateOperationsInput | boolean
   paymentExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleCalendarSyncStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  googleCalendarSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleCalendarEventId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1058,6 +1128,8 @@ export type BookingCreateManyUserInput = {
   amountMinorUnits?: number
   isFreeAppointment?: boolean
   paymentExpiresAt?: Date | string | null
+  googleCalendarSyncStatus?: string
+  googleCalendarSyncedAt?: Date | string | null
   idempotencyKey?: string | null
   googleCalendarEventId?: string | null
   createdAt?: Date | string
@@ -1074,6 +1146,8 @@ export type BookingUpdateWithoutUserInput = {
   amountMinorUnits?: Prisma.IntFieldUpdateOperationsInput | number
   isFreeAppointment?: Prisma.BoolFieldUpdateOperationsInput | boolean
   paymentExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleCalendarSyncStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  googleCalendarSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleCalendarEventId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1094,6 +1168,8 @@ export type BookingUncheckedUpdateWithoutUserInput = {
   amountMinorUnits?: Prisma.IntFieldUpdateOperationsInput | number
   isFreeAppointment?: Prisma.BoolFieldUpdateOperationsInput | boolean
   paymentExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleCalendarSyncStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  googleCalendarSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleCalendarEventId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1113,6 +1189,8 @@ export type BookingUncheckedUpdateManyWithoutUserInput = {
   amountMinorUnits?: Prisma.IntFieldUpdateOperationsInput | number
   isFreeAppointment?: Prisma.BoolFieldUpdateOperationsInput | boolean
   paymentExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleCalendarSyncStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  googleCalendarSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleCalendarEventId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1130,6 +1208,8 @@ export type BookingCreateManyServiceInput = {
   amountMinorUnits?: number
   isFreeAppointment?: boolean
   paymentExpiresAt?: Date | string | null
+  googleCalendarSyncStatus?: string
+  googleCalendarSyncedAt?: Date | string | null
   idempotencyKey?: string | null
   googleCalendarEventId?: string | null
   createdAt?: Date | string
@@ -1146,6 +1226,8 @@ export type BookingUpdateWithoutServiceInput = {
   amountMinorUnits?: Prisma.IntFieldUpdateOperationsInput | number
   isFreeAppointment?: Prisma.BoolFieldUpdateOperationsInput | boolean
   paymentExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleCalendarSyncStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  googleCalendarSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleCalendarEventId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1166,6 +1248,8 @@ export type BookingUncheckedUpdateWithoutServiceInput = {
   amountMinorUnits?: Prisma.IntFieldUpdateOperationsInput | number
   isFreeAppointment?: Prisma.BoolFieldUpdateOperationsInput | boolean
   paymentExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleCalendarSyncStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  googleCalendarSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleCalendarEventId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1185,6 +1269,8 @@ export type BookingUncheckedUpdateManyWithoutServiceInput = {
   amountMinorUnits?: Prisma.IntFieldUpdateOperationsInput | number
   isFreeAppointment?: Prisma.BoolFieldUpdateOperationsInput | boolean
   paymentExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleCalendarSyncStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  googleCalendarSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleCalendarEventId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1234,6 +1320,8 @@ export type BookingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   amountMinorUnits?: boolean
   isFreeAppointment?: boolean
   paymentExpiresAt?: boolean
+  googleCalendarSyncStatus?: boolean
+  googleCalendarSyncedAt?: boolean
   idempotencyKey?: boolean
   googleCalendarEventId?: boolean
   createdAt?: boolean
@@ -1257,6 +1345,8 @@ export type BookingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   amountMinorUnits?: boolean
   isFreeAppointment?: boolean
   paymentExpiresAt?: boolean
+  googleCalendarSyncStatus?: boolean
+  googleCalendarSyncedAt?: boolean
   idempotencyKey?: boolean
   googleCalendarEventId?: boolean
   createdAt?: boolean
@@ -1277,6 +1367,8 @@ export type BookingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   amountMinorUnits?: boolean
   isFreeAppointment?: boolean
   paymentExpiresAt?: boolean
+  googleCalendarSyncStatus?: boolean
+  googleCalendarSyncedAt?: boolean
   idempotencyKey?: boolean
   googleCalendarEventId?: boolean
   createdAt?: boolean
@@ -1297,13 +1389,15 @@ export type BookingSelectScalar = {
   amountMinorUnits?: boolean
   isFreeAppointment?: boolean
   paymentExpiresAt?: boolean
+  googleCalendarSyncStatus?: boolean
+  googleCalendarSyncedAt?: boolean
   idempotencyKey?: boolean
   googleCalendarEventId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type BookingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "serviceId" | "startsAt" | "endsAt" | "timeZone" | "status" | "paymentStatus" | "amountMinorUnits" | "isFreeAppointment" | "paymentExpiresAt" | "idempotencyKey" | "googleCalendarEventId" | "createdAt" | "updatedAt", ExtArgs["result"]["booking"]>
+export type BookingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "serviceId" | "startsAt" | "endsAt" | "timeZone" | "status" | "paymentStatus" | "amountMinorUnits" | "isFreeAppointment" | "paymentExpiresAt" | "googleCalendarSyncStatus" | "googleCalendarSyncedAt" | "idempotencyKey" | "googleCalendarEventId" | "createdAt" | "updatedAt", ExtArgs["result"]["booking"]>
 export type BookingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   service?: boolean | Prisma.ServiceDefaultArgs<ExtArgs>
@@ -1340,6 +1434,8 @@ export type $BookingPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     amountMinorUnits: number
     isFreeAppointment: boolean
     paymentExpiresAt: Date | null
+    googleCalendarSyncStatus: string
+    googleCalendarSyncedAt: Date | null
     idempotencyKey: string | null
     googleCalendarEventId: string | null
     createdAt: Date
@@ -1782,6 +1878,8 @@ export interface BookingFieldRefs {
   readonly amountMinorUnits: Prisma.FieldRef<"Booking", 'Int'>
   readonly isFreeAppointment: Prisma.FieldRef<"Booking", 'Boolean'>
   readonly paymentExpiresAt: Prisma.FieldRef<"Booking", 'DateTime'>
+  readonly googleCalendarSyncStatus: Prisma.FieldRef<"Booking", 'String'>
+  readonly googleCalendarSyncedAt: Prisma.FieldRef<"Booking", 'DateTime'>
   readonly idempotencyKey: Prisma.FieldRef<"Booking", 'String'>
   readonly googleCalendarEventId: Prisma.FieldRef<"Booking", 'String'>
   readonly createdAt: Prisma.FieldRef<"Booking", 'DateTime'>

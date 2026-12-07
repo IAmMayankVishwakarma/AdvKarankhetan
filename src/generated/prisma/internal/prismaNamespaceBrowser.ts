@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
+  OAuthAccount: 'OAuthAccount',
   Session: 'Session',
   PasswordResetToken: 'PasswordResetToken',
   ContactInquiry: 'ContactInquiry',
@@ -96,6 +97,17 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const OAuthAccountScalarFieldEnum = {
+  id: 'id',
+  provider: 'provider',
+  providerAccountId: 'providerAccountId',
+  userId: 'userId',
+  createdAt: 'createdAt'
+} as const
+
+export type OAuthAccountScalarFieldEnum = (typeof OAuthAccountScalarFieldEnum)[keyof typeof OAuthAccountScalarFieldEnum]
 
 
 export const SessionScalarFieldEnum = {
@@ -164,6 +176,8 @@ export const BookingScalarFieldEnum = {
   amountMinorUnits: 'amountMinorUnits',
   isFreeAppointment: 'isFreeAppointment',
   paymentExpiresAt: 'paymentExpiresAt',
+  googleCalendarSyncStatus: 'googleCalendarSyncStatus',
+  googleCalendarSyncedAt: 'googleCalendarSyncedAt',
   idempotencyKey: 'idempotencyKey',
   googleCalendarEventId: 'googleCalendarEventId',
   createdAt: 'createdAt',
@@ -222,6 +236,8 @@ export const BusinessSettingScalarFieldEnum = {
   defaultCloseTime: 'defaultCloseTime',
   cancellationHours: 'cancellationHours',
   allowReschedule: 'allowReschedule',
+  googleCalendarAccountEmail: 'googleCalendarAccountEmail',
+  googleCalendarRefreshTokenEncrypted: 'googleCalendarRefreshTokenEncrypted',
   updatedAt: 'updatedAt'
 } as const
 
